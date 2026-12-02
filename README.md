@@ -46,6 +46,8 @@ Im [Versuchsprotokoll](https://werknull.pages.dev/#protokoll) berechnet «Refere
 
 Modellseeds 17, 29 und 43, 32 gepaarte Weltstarts, zwei Auftragsmodi. Der erste Versuch hat Weltseed 81000. A endet 8,07 mm, B 75,69 mm vom Ziel entfernt. Beide haben 700 Optimizer-Updates und denselben Gewichts-/Normalisierungshash. Das auf Validierungsfällen ausgewählte Modell entstand durch Imitationslernen. Die trainierten PPO-Vergleiche und alle Fehlschläge stehen in den Rohdaten.
 
+Ein Zusatzversuch prüft fünf Zielbereiche. Oberhalb der im Training gesehenen Ziele schafft Arm A 64/384 Fälle, links und rechts davon jeweils 384/384. Beide analytischen Regler schaffen alle Fälle. [Studie zum Zielbereich](https://werknull.pages.dev/versuchsbericht.html#zielbereich)
+
 Das Modell steuert zwei Drehgelenke in einer vertikalen Ebene. Der Störversuch prüft die Rückkehr ins Ziel nach einem Impuls. Die Studie umfasst Simulation, zwei Morphologien derselben Familie und einen begrenzten Zielraum. Eine Grammatik übersetzt die sichtbaren Sprachaufträge. [Datenvertrag](web/data/contract.json) · [Laufmanifest](web/data/manifest.json) · [Einzelergebnisse](web/data/results.csv)
 
 ## Implementierung

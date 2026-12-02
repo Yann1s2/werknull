@@ -28,6 +28,7 @@ Die bitgenaue Referenz gilt für Rust 1.97.1 auf aarch64-apple-darwin mit demsel
 | `chronicle VERZEICHNIS` | Beobachtete Lernstufen, eingefrorene Evaluationen und vollständige frühe/späte Trainerzustände. Prüft Gleichheit mit dem veröffentlichten Sieger |
 | `diagnose VERZEICHNIS` | Einzeländerungen an Motor, Encoder und Werkzeuglast, schlechtester Transferfall und analytische Referenz |
 | `interactions VERZEICHNIS` | Gekreuzte Hardwareparameter und Impulsantwort |
+| `target-domain VERZEICHNIS` | 64 gepaarte, neue Weltstarts je Zielbereich, fünf Bereiche, beide Aufträge, drei Modellseeds und zwei analytische Referenzen. |
 | `equilibrium VERZEICHNIS` | Beide Arme starten exakt im Ziel. Vergleicht erstes geliefertes Drehmoment mit dem statisch erforderlichen Moment und misst die anschliessende Drift über 0,30 s. |
 | `history VERZEICHNIS/history` | Kausale Attention und gestapelte MLP-Eingaben mit identischen Daten und Updatebudgets |
 | `budget VERZEICHNIS/b-budget` | Fünf Modellseeds, sieben B-Demobudgets, zwei gleich behandelte PPO-Forks, 64 neue Weltstarts |

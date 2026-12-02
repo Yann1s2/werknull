@@ -56,3 +56,7 @@ Der automatisierte Barrierefreiheitstest mit axe-core 4.14.1 fand in sechs Labor
 Beim Echtzeittest wurde der Worker nach der ersten gespeicherten Runde beendet und erst nach Ablauf der 15 Minuten neu gestartet. 902,026 Sekunden nach Jobbeginn lag der terminale Status «gestoppt» mit derselben Rundenzahl und lesbarem Modell vor. [Wandzeitnachweis](evidence/wall-limit.json)
 
 Bei 3 von 12 frischen Browser-/Dienststarts des ursprünglichen HTTP-Readers blieben Bildressourcen länger als 13 Sekunden ausstehend. Nach der Korrektur wurden alle 40 Erstaufrufe vollständig geladen. Der Median lag bei 222 ms, das Maximum bei 2023 ms. `node scripts/cold-starts.cjs 12` wiederholt die Prüfung mit neuen privaten Diensten und Browserprofilen. [Einzelmessungen](evidence/first-load.json)
+
+Der Versuchsplan für fünf Zielbereiche wurde vor der Auswertung im Commit b2c09a2 festgehalten. Die 7 040 Bedingungen umfassen drei eingefrorene Modellseeds, ihre bereits angepassten Kopien sowie die analytische Referenz auf A und B. Alle Zielregionen, einschliesslich der schwächsten, stehen im [Versuchsbericht](../web/versuchsbericht.html#zielbereich). Es wurden keine Gewichte anhand dieser Ergebnisse ausgewählt.
+
+Der Steuerungsserver wurde zusätzlich während eines laufenden Netzwerkjobs hart beendet. Derselbe Worker-Container schloss den Auftrag nach dem Serverneustart ab. Sowohl Gewichthash als auch vollständige Optimizerhistorie stimmten mit dem unterbrechungsfreien Zwilling überein. [Linux-Nachweis](evidence/container.json)

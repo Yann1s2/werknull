@@ -41,6 +41,17 @@
 <h3>Der ungünstigste Fall des Demo-Netzes</h3>
 <p>Auf B hinterlässt die eingefrorene Policy nach dem Störimpuls bei Seed 81014 einen Fehler von 112,26&nbsp;mm. Die Spitze steht 106,91&nbsp;mm zu tief und 34,24&nbsp;mm zu weit rechts. Der analytische Referenzregler erreicht dieselbe Aufgabe mit 0,015&nbsp;mm Endfehler. Beide bleiben unter den Motorlimits. <a href="data/worst-b.json">Fehlerfall abspielen oder auswerten</a> · <a href="data/diagnostics.json">Referenz und Diagnosewerte</a></p>
 </section>
+<section id="zielbereich"><h2>Wo endet die gelernte Fähigkeit?</h2>
+<p>Das Training auf A verwendete Ziele zwischen 230 und 390&nbsp;mm nach rechts und 140 bis 280&nbsp;mm über der Schulter. Für den Zusatzversuch hielten wir die Gewichte fest und legten vorab vier neue Zielbereiche fest. Jeder Bereich enthält 64 neue Punkte mit denselben gepaarten Startzuständen. Der analytische Regler bewältigte auf beiden Maschinen alle 128 Fälle je Bereich.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Zielbereich</th><th>x / y in mm</th><th>A trainiert</th><th>B eingefroren</th><th>B angepasst</th></tr></thead><tbody>
+<tr><th>Trainingsbereich, neue Punkte</th><td>230–390 / 140–280</td><td>376/384</td><td>0/384</td><td>376/384</td></tr>
+<tr><th>Links</th><td>170–225 / 140–280</td><td>384/384</td><td>0/384</td><td>358/384</td></tr>
+<tr><th>Rechts</th><td>395–445 / 140–220</td><td>384/384</td><td>0/384</td><td>384/384</td></tr>
+<tr><th>Unterhalb</th><td>230–390 / 80–135</td><td>357/384</td><td>16/384</td><td>135/384</td></tr>
+<tr><th>Oberhalb</th><td>230–340 / 285–355</td><td>64/384</td><td>0/384</td><td>316/384</td></tr>
+</tbody></table></div>
+<p>Auf A gelingen alle seitlichen Versuche. Oberhalb des Trainingsbereichs schafft das gleiche Netz nur 64 von 384. Die Anpassung auf B verbessert die Ergebnisse im Trainingsbereich deutlich, doch bei tieferen Zielen besteht die Kopie nur 135 von 384 Versuchen. Die 16 Erfolge des eingefrorenen B-Netzes bei tieferen Zielen zeigen, wie stark die Aussage zum Transfer vom gewählten Testbereich abhängt. Jede Zelle für ein Netz enthält drei Modellseeds und zwei Aufgaben. <a href="data/target-domain/plan.json">Vorab festgelegte Bereiche und Bedingungen</a> · <a href="data/target-domain/summary.json">Ergebnisse je Seed und Aufgabe</a> · <a href="data/target-domain/episodes.csv" download>7.040 Einzelversuche</a></p>
+</section>
 <section id="komponente"><h2>Wann genügt ein günstigerer Encoder?</h2>
 <p>Beim gepaarten Test auf Arm A bestehen 12 und 9 Bit alle 32 Erreichaufgaben. Der mittlere Endfehler steigt von 6,96 auf 7,16&nbsp;mm. Bei der grössten Einzelabweichung unterscheiden sich die Endfehler um 2,42&nbsp;mm. Dieser Vergleich fixiert Modellseed 17, Ziele, Startwerte, Motor, Last und Verzögerung. <a href="data/hardware-pairs.csv" download>32 Paare · Weltseeds 90000–90031</a></p>
 <p>Eine weitere Reihe verändert jeden Faktor einzeln auf 32 weiteren Weltstarts. Dort besteht A mit 8 Bit noch 9/32 Erreichaufgaben, mit 7 Bit 0/32. Bei 7 Bit liegt der mittlere Endfehler trotzdem bei 8,38&nbsp;mm. Die notwendige Ruhe im Ziel ist eine zusätzliche Hürde. Während dieses Versuchs ist die aus Encoderwerten geschätzte Geschwindigkeit besonders empfindlich gegen einzelne Stufen.</p>

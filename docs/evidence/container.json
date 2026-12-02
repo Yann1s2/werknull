@@ -1,6 +1,6 @@
 {
   "platform": "linux",
-  "image": "sha256:baa517d76987b65053e0ffc3d1f68d134b19cef76fe7bcb9fbcc10a7d353d919",
+  "image": "sha256:f8b8ae0a138508567eaa05652ec9f78b7c72a3ac41086e1bc3d27dedbe832697",
   "worker_command": [
     "network-worker"
   ],
@@ -12,6 +12,9 @@
   "iterations": 12,
   "weight_hash": "6db1fd26261c46a1131671de3f3daa4bd6c7e24ad202e7e87363e8c8c0407c7e",
   "matching_history": true,
+  "controller_kill_after": 2,
+  "controller_loss_resume_count": 1,
+  "same_worker_after_controller_outage": true,
   "complete_recreate": true,
   "retained_frames": 151
 }

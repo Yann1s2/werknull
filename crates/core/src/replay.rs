@@ -104,7 +104,20 @@ pub enum Controller<'a> {
     Random,
 }
 pub fn score(controller: &Controller, arm: Arm, hw: Hardware, seed: u64, task: Task) -> Metrics {
+    score_target(controller, arm, hw, seed, task, None)
+}
+pub fn score_target(
+    controller: &Controller,
+    arm: Arm,
+    hw: Hardware,
+    seed: u64,
+    task: Task,
+    target: Option<[f64; 2]>,
+) -> Metrics {
     let mut w = World::new(arm, hw, seed, task);
+    if let Some(point) = target {
+        w.target = point;
+    }
     let mut r = Rng(seed ^ 0xb059);
     for _ in 0..HORIZON {
         let a = match controller {
