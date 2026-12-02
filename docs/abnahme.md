@@ -60,3 +60,11 @@ Bei 3 von 12 frischen Browser-/Dienststarts des ursprünglichen HTTP-Readers bli
 Der Versuchsplan für fünf Zielbereiche wurde vor der Auswertung im Commit b2c09a2 festgehalten. Die 7 040 Bedingungen umfassen drei eingefrorene Modellseeds, ihre bereits angepassten Kopien sowie die analytische Referenz auf A und B. Alle Zielregionen, einschliesslich der schwächsten, stehen im [Versuchsbericht](../web/versuchsbericht.html#zielbereich). Es wurden keine Gewichte anhand dieser Ergebnisse ausgewählt.
 
 Der Steuerungsserver wurde zusätzlich während eines laufenden Netzwerkjobs hart beendet. Derselbe Worker-Container schloss den Auftrag nach dem Serverneustart ab. Sowohl Gewichthash als auch vollständige Optimizerhistorie stimmten mit dem unterbrechungsfreien Zwilling überein. [Linux-Nachweis](evidence/container.json)
+
+## Dauerbetrieb
+
+135 Paare aus absichtlich unterbrochenem und ununterbrochenem Training erreichten paarweise dieselben Endgewichte. Ein früher Versuch traf beim Entfernen einer abgeschlossenen Versuchsmappe auf eine Race Condition. Nach der Archivkorrektur liefen 128 weitere vollständige Paare. Der letzte Worker-Zyklus endete um 08:29 Uhr MEZ.
+
+Ein seit 02:19 Uhr geöffneter Chromium-Tab durchlief 346 Folgen aus Transfer, Hardwarevergleich und Training. Nach dem zehnten Durchlauf blieben die Messungen nach Garbage Collection bei 1 099 DOM-Knoten und 85 Listenern. Der belegte JS-Heap stieg zwischen dieser und der letzten Messung von 8,48 auf 9,41 MB. Jede Folge hatte genau eine Roboter-Zeichenfläche. Dieser Test lief auf der frühen Ansicht, die Schlussversion wurde zusätzlich frisch geöffnet.
+
+Der öffentliche WebKit-Dauertest in der emulierten 390-Pixel-Touchansicht schloss 63 Durchgänge ab. Beim nächsten Lauf lief die Wartezeit auf die gepaarte Auswertung während einer Lücke in den Hostmessungen ab. Die genaue Ursache dieses Abbruchs blieb offen. Die Werkbank verwendet für die 32 Paare jetzt den bereits geladenen Rust/Wasm-Kern. Je vier Paare gibt sie den Bedienereignissen Zeit. Im anschliessenden WebKit-Test bei vollständig getrennter Netzwerkverbindung bestanden 64 aufeinanderfolgende Berechnungen mit 2 048 Seedpaaren, ohne weitere Netzanfrage. [Messprotokoll](evidence/endurance.json)

@@ -7,18 +7,21 @@ repo = pathlib.Path(__file__).resolve().parents[1]
 env = {**os.environ, "WERKNULL_HOST_PORT": os.getenv("WERKNULL_TEST_PORT", "8145")}
 port = env["WERKNULL_HOST_PORT"]
 project = "werknull-proof-" + uuid.uuid4().hex[:10]
+env["WERKNULL_IMAGE"] = project + ":tested"
 
 
 def compose(*args):
-    return subprocess.run(
+    result = subprocess.run(
         ["docker", "compose", "-p", project, *args],
         cwd=repo,
         env=env,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
-        check=True,
-    ).stdout.strip()
+    )
+    if result.returncode:
+        raise RuntimeError(result.stderr or result.stdout)
+    return result.stdout.strip()
 
 
 def api(path, body=None):
@@ -139,3 +142,9 @@ try:
         )
 finally:
     compose("down", "-v", "--remove-orphans")
+    subprocess.run(
+        ["docker", "image", "rm", env["WERKNULL_IMAGE"]],
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )

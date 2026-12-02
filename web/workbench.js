@@ -1,5 +1,5 @@
 import { $, fmt, icon, spec, title, esc, download } from "./ui.js";
-import { evaluate, defaultHardware } from "./engine.js";
+import { evaluate, evaluateMetrics, defaultHardware } from "./engine.js";
 import { chartPanel, inspectorPanel } from "./analysis.js";
 const parts = {
   encoder: {
@@ -81,12 +81,10 @@ export async function show(ctx) {
   };
   let a,
     b,
-    batchWorker,
     previous = [],
     generation = 0;
   ctx.clean(() => {
     generation++;
-    batchWorker?.terminate();
   });
   $("intro").innerHTML = title(
     "Hardwareversuch",
@@ -308,7 +306,6 @@ export async function show(ctx) {
       return;
     }
     const run = ++generation;
-    batchWorker?.terminate();
     $("batch").disabled = false;
     $("batch-out").innerHTML = "";
     hw = { ...defaultHardware, [part.key]: +$("hw-num").value };
@@ -366,28 +363,40 @@ export async function show(ctx) {
       replays: [a, b],
     }),
   );
-  $("batch").onclick = () => {
+  $("batch").onclick = async () => {
     if (!a || !b) return;
     $("batch").disabled = true;
     $("batch-out").textContent = "Beide Konfigurationen werden geprüft …";
-    batchWorker?.terminate();
-    batchWorker = new Worker(new URL("./batch.js", import.meta.url), {
-      type: "module",
-    });
+    const run = generation;
+    const experiment = config();
     const first =
         2000000000 +
         (crypto.getRandomValues(new Uint32Array(1))[0] % 20000000) * 32,
       seeds = Array.from({ length: 32 }, (_, i) => first + i);
-    batchWorker.onmessage = ({ data }) => {
-      if (rev() !== version) return;
-      $("batch").disabled = false;
-      batchWorker.terminate();
-      if (data.error) {
-        $("batch-out").textContent = data.error;
-        return;
+    const rows = [];
+    try {
+      // Share the already loaded Wasm instance. A paused or disconnected tab can
+      // finish the same seed list without starting a new worker or fetching code.
+      for (const seed of seeds) {
+        if (rows.length % 4 === 0)
+          await new Promise((resolve) => setTimeout(resolve, 0));
+        if (generation !== run || rev() !== version) return;
+        const pair = await Promise.all(
+          [experiment.baseline, experiment.variant].map((hardware) =>
+            evaluateMetrics(
+              model,
+              experiment.arm,
+              hardware,
+              seed,
+              experiment.task,
+              experiment.target,
+            ),
+          ),
+        );
+        rows.push({ seed, before: pair[0], after: pair[1] });
       }
-      const rows = data.rows,
-        count = (key) => rows.filter((r) => r[key].success).length,
+      if (generation !== run || rev() !== version) return;
+      const count = (key) => rows.filter((r) => r[key].success).length,
         mean = (key) =>
           rows.reduce((s, r) => s + r[key].end_error_mm, 0) / rows.length;
       $("batch-out").innerHTML =
@@ -428,24 +437,16 @@ export async function show(ctx) {
         "</tbody></table></div></details>";
       $("batch-export").onclick = () =>
         download("werknull-32-paare-" + first + ".json", {
-          config: config(),
+          config: experiment,
           seeds,
           rows,
         });
-    };
-    batchWorker.onerror = () => {
-      $("batch").disabled = false;
-      $("batch-out").textContent = "Die lokale Auswertung wurde unterbrochen.";
-    };
-    batchWorker.postMessage({
-      model,
-      arm: state.hardwareArm,
-      baseline: defaultHardware,
-      variant: hw,
-      seeds,
-      task: state.task,
-      target: state.target,
-    });
+    } catch (error) {
+      if (generation === run && rev() === version)
+        $("batch-out").textContent = error.message;
+    } finally {
+      if (generation === run && rev() === version) $("batch").disabled = false;
+    }
   };
   await apply(false);
 }

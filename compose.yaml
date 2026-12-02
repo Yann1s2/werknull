@@ -1,7 +1,7 @@
 name: werknull
 x-lab: &lab
-  build: .
-  image: werknull-lab:local
+  image: ${WERKNULL_IMAGE:-werknull-lab:local}
+  pull_policy: never
   init: true
   read_only: true
   cap_drop: [ALL]
@@ -11,6 +11,7 @@ x-lab: &lab
 services:
   server:
     <<: *lab
+    build: .
     command: [serve]
     ports: ["127.0.0.1:${WERKNULL_HOST_PORT:-8137}:8137"]
     environment:

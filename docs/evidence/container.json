@@ -1,6 +1,6 @@
 {
   "platform": "linux",
-  "image": "sha256:f8b8ae0a138508567eaa05652ec9f78b7c72a3ac41086e1bc3d27dedbe832697",
+  "image": "sha256:5862dee6ab939090432b6688d55691548706098af3e0ad6a00042b6104c14179",
   "worker_command": [
     "network-worker"
   ],
