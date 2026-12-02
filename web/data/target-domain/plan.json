@@ -1,0 +1,18 @@
+{
+  "schema": "werknull.target-domain.v1",
+  "question": "Welche Zielbereiche beherrschen die bestehenden Gewichte auf beiden Maschinen?",
+  "model_seeds": [17, 29, 43],
+  "world_seeds_inclusive": [97000, 97063],
+  "tasks": ["Reach", "Impulse"],
+  "conditions": ["A frozen", "B same frozen weights", "B adapted", "A analytic", "B analytic"],
+  "target_boxes_m": [
+    {"name": "train_box", "x": [0.23, 0.39], "y": [0.14, 0.28]},
+    {"name": "left", "x": [0.17, 0.225], "y": [0.14, 0.28]},
+    {"name": "right", "x": [0.395, 0.445], "y": [0.14, 0.22]},
+    {"name": "below", "x": [0.23, 0.39], "y": [0.08, 0.135]},
+    {"name": "above", "x": [0.23, 0.34], "y": [0.285, 0.355]}
+  ],
+  "pairing": "Per world seed, use identical initial joint angles and two independent uniform target coordinates from SplitMix64(seed XOR 0xf59164d7). Map these two fractions into each rectangle. Set world.target before first observation. All controllers and both tasks use the same paired Cartesian points.",
+  "metrics": "Use unchanged three-second episode, terminal radius, speed and hold criteria. Publish each success and end error, controller, target, costs and hash. The analytic controller runs once per arm, target and task. Counts for each learned condition include three separate training seeds.",
+  "release_policy": "No retraining or checkpoint selection on these results. Report every rectangle, including failed analytical controls."
+}
