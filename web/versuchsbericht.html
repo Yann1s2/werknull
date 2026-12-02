@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Versuchsbericht · WERKNULL</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<header><a href="./" class="brand"><img src="mark.svg" alt="">WERKNULL</a><a href="./">Zum Labor</a></header>
+<main>
+<h1>Versuchsbericht</h1>
+<p class="lede">Der kompakte Arm hält das Ziel in 190 von 192 Prüfungen. Mit identischen Gewichten verfehlt der längere Arm die Haltebedingung in allen 192. Nach einer kurzen Anpassung auf der zweiten Maschine gelingen 188 Prüfungen.</p>
+<p>Die Prüfreihe kombiniert drei unabhängig initialisierte Netze mit denselben 32 Weltstarts und zwei Aufgaben. Eine Prüfung zählt, wenn die Werkzeugspitze am Ende mindestens 0,30&nbsp;s innerhalb von 20&nbsp;mm bleibt und dabei höchstens 85&nbsp;mm/s schnell ist.</p>
+<nav aria-label="Abschnitte"><a href="#resultate">Resultate</a><a href="#komponente">Hardwaretausch</a><a href="#training">Training</a><a href="#budget">Anpassungsbudget</a><a href="#kontext">Sensorhistorie</a><a href="#pruefen">Nachprüfen</a></nav>
+<section id="resultate"><h2>Ein eingefrorenes Netz auf zwei Maschinen</h2>
+<div class="table" tabindex="0" role="region" aria-label="Erfolg pro Modellseed"><table>
+<thead><tr><th>Modell</th><th>Seed 17</th><th>Seed 29</th><th>Seed 43</th><th>Mittlerer Endfehler</th></tr></thead>
+<tbody>
+<tr><th>A · untrainiert</th><td>0/64</td><td>0/64</td><td>0/64</td><td>431,57 mm</td></tr>
+<tr><th>A · 100 Demonstrationen</th><td>36/64</td><td>47/64</td><td>38/64</td><td>18,61 mm</td></tr>
+<tr><th>A · 700 Demonstrationen</th><td>64/64</td><td>64/64</td><td>62/64</td><td>6,92 mm</td></tr>
+<tr><th>B · eingefroren</th><td>0/64</td><td>0/64</td><td>0/64</td><td>75,54 mm</td></tr>
+<tr><th>B · angepasst</th><td>64/64</td><td>64/64</td><td>60/64</td><td>9,73 mm</td></tr>
+<tr><th>B · frisch trainiert</th><td>21/64</td><td>26/64</td><td>13/64</td><td>27,16 mm</td></tr>
+</tbody></table></div>
+<p>Die 32 Weltseeds 81000–81031 ergeben unterschiedliche Starts und Ziele. Jeder Seed kommt bei beiden Aufträgen und allen Netzen wieder vor. Die Rohdaten enthalten jede Episode, auch Misserfolge. Zeit bis zum stabilen Ziel ist bei einem Misserfolg leer. Die Arbeit summiert den absoluten mechanischen Energieumsatz beider Gelenke in Joule. <a href="data/results.csv" download>Rohdaten (CSV)</a> · <a href="data/summary.json">Ergebnistabelle</a></p>
+<h3>Der erste Lauf</h3>
+<p>Bei Seed 81000 und Modellseed 17 erreicht A die Haltedauer nach 0,64&nbsp;s und endet 8,07&nbsp;mm vom Ziel entfernt. B endet 22,42&nbsp;mm links und 72,29&nbsp;mm unter dem Ziel. In beiden Episoden bleibt das gelieferte Drehmoment innerhalb der Motorgrenzen. Die geänderte Geometrie und Lastverteilung lösen hier einen Regelfehler aus. Der gemeinsame Morphologiewechsel erlaubt keine Zuordnung zu einem einzelnen Bauteil. <a href="data/a.json">Replay A</a> · <a href="data/b.json">Replay B</a></p>
+<h3>Verhalten beim Störimpuls</h3>
+<p>Modellseed 17 steht auf Arm A bei allen 32 Impulsaufgaben bereits vor dem Stoss stabil im Ziel. Nach dem Stoss erreicht er die Haltebedingung bei allen erneut. Zwischen 1,20 und 1,60&nbsp;s beträgt der Median der maximalen Auslenkung 171,20&nbsp;mm. Die Untersuchung misst somit auch eine deutliche vorübergehende Abweichung. Auf B steht der eingefrorene Seed bei 0/32 Fällen vor dem Stoss stabil. <a href="data/impulse-response.json">Impulsdiagnose</a> · <a href="data/impulse-response.csv" download>Wiederherstellung je Episode</a></p>
+<h3>Der ungünstigste Fall des Demo-Netzes</h3>
+<p>Auf B hinterlässt die eingefrorene Policy nach dem Störimpuls bei Seed 81014 einen Fehler von 112,26&nbsp;mm. Die Spitze steht 106,91&nbsp;mm zu tief und 34,24&nbsp;mm zu weit rechts. Der analytische Referenzregler erreicht dieselbe Aufgabe mit 0,015&nbsp;mm Endfehler. Beide bleiben unter den Motorlimits. <a href="data/worst-b.json">Fehlerfall abspielen oder auswerten</a> · <a href="data/diagnostics.json">Referenz und Diagnosewerte</a></p>
+</section>
+<section id="komponente"><h2>Wann genügt ein günstigerer Encoder?</h2>
+<p>Beim gepaarten Test auf Arm A bestehen 12 und 9 Bit alle 32 Erreichaufgaben. Der mittlere Endfehler steigt von 6,96 auf 7,16&nbsp;mm. Bei der grössten Einzelabweichung unterscheiden sich die Endfehler um 2,42&nbsp;mm. Dieser Vergleich fixiert Modellseed 17, Ziele, Startwerte, Motor, Last und Verzögerung. <a href="data/hardware-pairs.csv" download>32 Paare · Weltseeds 90000–90031</a></p>
+<p>Eine weitere Reihe verändert jeden Faktor einzeln auf 32 weiteren Weltstarts. Dort besteht A mit 8 Bit noch 9/32 Erreichaufgaben, mit 7 Bit 0/32. Bei 7 Bit liegt der mittlere Endfehler trotzdem bei 8,38&nbsp;mm. Die notwendige Ruhe im Ziel ist eine zusätzliche Hürde. Während dieses Versuchs ist die aus Encoderwerten geschätzte Geschwindigkeit besonders empfindlich gegen einzelne Stufen.</p>
+<div class="table" tabindex="0" role="region" aria-label="Einzelfaktoren"><table>
+<thead><tr><th>Geänderter Faktor</th><th>Erreichaufgaben bestanden</th><th>Mittlerer Endfehler</th></tr></thead><tbody>
+<tr><th>Referenz · 12 Bit, 0 ms, 8 Nm, 0 kg</th><td>32/32</td><td>7,03 mm</td></tr>
+<tr><th>Motorlimit · 2 Nm</th><td>32/32</td><td>7,03 mm</td></tr><tr><th>Motorlimit · 1 Nm</th><td>3/32</td><td>330,02 mm</td></tr>
+<tr><th>Encoderverzögerung · 80 ms</th><td>29/32</td><td>7,59 mm</td></tr><tr><th>Encoderverzögerung · 100 ms</th><td>1/32</td><td>40,39 mm</td></tr>
+<tr><th>Werkzeuglast · 25 g</th><td>14/32</td><td>20,59 mm</td></tr><tr><th>Werkzeuglast · 50 g</th><td>0/32</td><td>40,62 mm</td></tr>
+</tbody></table></div>
+<p>Diese Grenzen gelten für die getesteten Einstellungen und Weltseeds 92000–92031. Die Rohdaten enthalten beide Aufgaben und alle Stufen. <a href="data/hardware-sweep.csv" download>Hardwareversuche (CSV)</a></p>
+<h3>Auflösung und Verzögerung zusammen</h3>
+<p>Auf 32 weiteren Weltstarts bestehen 9, 10 und 12 Bit in Kombination mit 0, 20, 40 und 60&nbsp;ms jeweils 32/32 Prüfungen pro Aufgabe. Bei 80&nbsp;ms erreicht die 9-Bit-Variante 23/32 Erreichaufgaben und 4/32 Impulsaufgaben. Mit 12 Bit erreicht sie 27/32 und 4/32. In derselben Versuchsreihe genügen 2&nbsp;Nm bei 12,5&nbsp;g Werkzeuglast für 32/32 pro Aufgabe. Bei 25&nbsp;g sinken die Werte auf 4/32 und 5/32. Alle Kombinationen wurden auf denselben Weltseeds 94000–94031 geprüft. <a href="data/interactions/plan.json">Faktorplan</a> · <a href="data/interactions/summary.json">Vollständige Tabellen</a> · <a href="data/interactions/episodes.csv" download>Gepaarte Rohwerte</a></p></section>
+<section id="training"><h2>Wie das Netz lernt</h2>
+<p>Neun Eingaben steuern zwei verborgene Schichten mit je 24 Tanh-Einheiten. Zwei Ausgaben geben Motorkommandos vor. Eine dritte schätzt beim PPO-Training den Zustandswert. Das Netz umfasst 915 Parameter. Es erhält Winkelkodierungen, geschätzte Gelenkgeschwindigkeiten, den vom kalibrierten Encoder abgeleiteten kartesischen Zielvektor und den Auftragsmodus. Linklängen fliessen in die kinematische Kalibrierung ein. Masse, Trägheit und Störzeitpunkt sind für die Policy verborgen.</p>
+<p>Bei der Imitation berechnet ein analytischer Regler die Solldrehmomente. Rauschen und anteilige Befehle der aktuellen Policy erzeugen abweichende Zustände. Adam passt die Netzausgaben an die Expertenbefehle an. Die Vorführung verwendet den am Validierungssatz gewählten Imitationscheckpoint. Während seiner 700 Updates sah er 105.000 Übergänge auf A. Jede Chronikstufe enthält den beobachteten Trainingsrollout und die anschliessende reine Netzsteuerung auf demselben Validierungsziel wie die übrigen Stufen. <a href="data/learning.json">Lernchronik und Laufzeiten</a> · <a href="data/learning/trainer-700.json">Fortsetzbarer Zustand mit Adam und RNG</a></p>
+<p>Beim zweiten Verfahren folgen 18.000 weitere On-Policy-Umweltschritte mit PPO auf die Imitation. Zwei reine PPO-Vergleiche erhalten entweder 18.000 Schritte oder das gesamte Budget von 123.000 Übergängen. Alle Gruppen trainieren in derselben Aufgabenverteilung. Die gezogenen Trainingswelten können sich zwischen Verfahren unterscheiden. Als Baselines liefen eine gleichverteilte Zufallssteuerung und der analytische Regler auf beiden Armen. <a href="data/selection.json">Modellauswahl auf Validierungsfällen</a> · <a href="https://arxiv.org/abs/1707.06347">PPO-Verfahren, Schulman et al.</a></p>
+<div class="table" tabindex="0" role="region" aria-label="Lernmethoden"><table><thead><tr><th>Verfahren auf A</th><th>Demonstrationsschritte</th><th>RL-Schritte</th><th>Validierung</th><th>Test</th></tr></thead><tbody>
+<tr><th>Imitation</th><td>105.000</td><td>0</td><td>95/96</td><td>190/192</td></tr>
+<tr><th>Imitation + PPO</th><td>105.000</td><td>18.000</td><td>94/96</td><td>178/192</td></tr>
+<tr><th>PPO</th><td>0</td><td>18.000</td><td>0/96</td><td>0/192</td></tr>
+<tr><th>PPO mit gleichem Gesamtbudget</th><td>0</td><td>123.000</td><td>0/96</td><td>0/192</td></tr></tbody></table></div>
+<p>Die neuronalen Modelle behandeln diese Aufgaben unterschiedlich gut. Die analytische Referenz besteht auf jedem Arm 64/64 Fälle, die Zufallssteuerung 0/64. Bei PPO allein stabilisiert die gemessene Policy das Werkzeug zu selten am Ziel. Dichte Belohnung und endliche Gradienten reichen für das Erfolgskriterium nicht aus. Der Prüfstand zeigt diesen Befund auch für das grössere der beiden PPO-Budgets.</p>
+<details><summary>Physik, Sensorik und Lernupdate</summary>
+<p>Ein mechanisches Doppelpendel in einer senkrechten Ebene verwendet eine gekoppelte 2×2-Massenmatrix, Coriolisanteile, Schwerkraft von 9,81&nbsp;m/s² und viskose Gelenkdämpfung. Semi-implizites Euler-Verfahren integriert vier 5-ms-Schritte pro 20-ms-Kommando. Gelenkgrenzen greifen bei Schulter −0,40/2,65&nbsp;rad und Ellbogen −2,80/0,10&nbsp;rad. Der Werkzeugpunkt ist masselos, bis eine zusätzliche Punktmasse eingestellt wird. Kontakte zwischen Werkzeug, Tisch und anderen Körpern sind ausserhalb dieses Modells.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Grösse · Schulter / Ellbogen</th><th>Arm A</th><th>Arm B</th></tr></thead><tbody>
+<tr><th>Gliedlängen (m)</th><td>0,28 / 0,23</td><td>0,32 / 0,26</td></tr>
+<tr><th>Gliedmassen (kg)</th><td>0,78 / 0,44</td><td>0,91 / 0,52</td></tr>
+<tr><th>Schwerpunktanteil der Länge</th><td>0,48 / 0,48</td><td>0,52 / 0,55</td></tr>
+<tr><th>Zusatzträgheit zu mL²/12 (kg m²)</th><td>0,008 / 0,004</td><td>0,012 / 0,006</td></tr>
+<tr><th>Dämpfung (Nm s/rad)</th><td>0,18 / 0,095</td><td>0,22 / 0,105</td></tr></tbody></table></div>
+<p>Die Schulter ist Ursprung. +X zeigt nach rechts, +Y nach oben. Der zweite Winkel ist relativ zum ersten Glied. Startwerte und Ziele sind in beiden Armen identisch. Ziele liegen in X bei 0,23–0,39&nbsp;m und in Y bei 0,14–0,28&nbsp;m. Den kartesischen Zielfehler bildet das Netz mit den gemeldeten Encoderwinkeln und der kalibrierten Vorwärtskinematik. Die Evaluation verwendet die wahre Spitze. Das Impulsexperiment addiert bei 1,20–1,30&nbsp;s externe Gelenkmomente von +2,4 und −1,2&nbsp;Nm. Die Haltezeit zählt danach neu.</p>
+<p>Die Encoder teilen eine Umdrehung in 2<sup>Bits</sup> Stufen. Eine Zeitverschiebung greift in den 5-ms-Verlauf. Zwischen zwei gespeicherten Winkelwerten interpoliert die Messung vor der Quantisierung. Eine Geschwindigkeitsmessung differenziert zwei gemeldete Winkel im Abstand von 20&nbsp;ms. Reglerbefehle sind auf ±10/±4,5&nbsp;Nm skaliert. Standardmotoren begrenzen anschliessend auf ±8/±3,6&nbsp;Nm. Der Sättigungsanteil zählt begrenzte Gelenkkommandos unter allen 300 Kommandos einer Episode.</p>
+<p>PPO sammelt pro Rollout zwei Welten mit je 150 Stellbefehlen. Es zieht zwei unabhängige normalverteilte latente Aktionen mit σ&nbsp;=&nbsp;0,18, transformiert beide mit Tanh und speichert den latenten Wert und die korrigierte Logdichte. Deterministische Evaluation verwendet Tanh des Mittelwerts. PPO-Clipping beträgt 0,20. GAE verwendet γ&nbsp;=&nbsp;0,98 und λ&nbsp;=&nbsp;0,94. Am Zeitlimit stammt der Bootstrapwert aus dem letzten Zustand der alten Welt. Drei Epochen à vier Minibatches zu 75 Beispielen ergeben zwölf Adam-Schritte pro Rollout. Die Eingangsskalierung ist fest. Der native CPU-Kern differenziert die Verlustfunktion mit Vorwärtsmodus-Autodiff und das Netz mit Rückwärtsmodus-Autodiff. Finite Differenzen prüfen die Gradienten.</p>
+<p>Der dichte Reward pro Stellbefehl ist 0,3 − 0,006 × Fehler in mm − 0,15 × min(Geschwindigkeit in m/s, 4) − 0,008 × Summe der quadrierten normierten Aktionen. Der unabhängige Erfolgsindikator prüft die letzten 15 Regelintervalle. Bei erfolgreichen Episoden gibt die Zeit bis zum ersten vollständigen Haltefenster die Erreichzeit an. <a href="https://underactuated.mit.edu/multibody.html">Mehrkörperdynamik, MIT</a></p>
+</details></section>
+<section id="budget"><h2>Wie viel Anpassung braucht B?</h2>
+<p>Im Hauptversuch erhalten beide B-Startarten 64 Demonstrationen und 12 PPO-Rollouts mit zwei Welten. Das sind je 9.600 Demonstrationsschritte, 3.600 weitere RL-Schritte und 208 lokale Adam-Updates. Die übertragene Kopie startet mit 700 zusätzlichen A-Updates im Gewichtszähler. Beide B-Optimierer beginnen mit frischen Adam-Momenten. <a href="data/seeds/17/adapted-budget.json">Anpassungsbudget</a> · <a href="data/seeds/17/fresh-b-budget.json">Frischstartbudget</a></p>
+<h3>Eine gepaarte Budgetreihe mit fünf Modellseeds</h3>
+<p>Eine zusätzliche, vor der Auswertung festgelegte Studie variiert die Anzahl neuer B-Demonstrationen. An jedem Messpunkt zweigt eine Kopie für vier PPO-Rollouts ab. Diese vier Rollouts kosten weitere 1.200 Umweltschritte und 48 Adam-Updates. Die 64 neuen Weltstarts 125000–125063 laufen auf den beiden Aufgaben für die Modellseeds 17, 29, 43, 71 und 97. Pro Spalte und Budget ergeben sich 640 Prüfungen.</p>
+<div class="table" tabindex="0" role="region" aria-label="Lernkurve auf Arm B"><table><thead><tr><th>B-Demos</th><th>Übertragen</th><th>Frisch</th><th>Übertragen + PPO</th><th>Frisch + PPO</th></tr></thead><tbody>
+<tr><th>0</th><td>0/640</td><td>0/640</td><td>0/640</td><td>0/640</td></tr>
+<tr><th>4</th><td>126/640</td><td>0/640</td><td>135/640</td><td>0/640</td></tr>
+<tr><th>8</th><td>159/640</td><td>0/640</td><td>192/640</td><td>0/640</td></tr>
+<tr><th>16</th><td>284/640</td><td>0/640</td><td>392/640</td><td>0/640</td></tr>
+<tr><th>32</th><td>484/640</td><td>0/640</td><td>554/640</td><td>2/640</td></tr>
+<tr><th>64</th><td>638/640</td><td>187/640</td><td>625/640</td><td>192/640</td></tr>
+<tr><th>128</th><td>629/640</td><td>388/640</td><td>638/640</td><td>420/640</td></tr>
+</tbody></table></div>
+<p>Das vorab definierte Ziel verlangt mindestens 58/64 Erfolge für jede Aufgabe und jeden einzelnen Modellseed. Das übertragene Netz erreicht dieses Ziel erstmals bei 64 neuen Demonstrationen ohne PPO. Bei 128 Demonstrationen sinkt ein Seed bei der Impulsaufgabe wieder auf 57/64. Mit vier zusätzlichen PPO-Rollouts besteht die übertragene Gruppe bei 128 Demonstrationen alle zehn Einzelbedingungen. Grössere Budgets wurden in dieser Studie nicht geprüft. Der Frischstart erreicht das Ziel in keiner getesteten Budgetstufe. Ein allgemeines Mindestbudget lässt sich daraus nicht ableiten. <a href="data/b-budget/plan.json">Vorabplan</a> · <a href="data/b-budget/summary.json">Ergebnis je Modellseed</a> · <a href="data/b-budget/episodes.csv" download>17.920 Einzelprüfungen</a> · <a href="data/b-budget/checkpoints.json">140 Gewichtsstände</a> · <a href="data/b-budget/worlds.csv">Trainingswelten</a></p>
+</section>
+<section id="kontext"><h2>Hilft eine Historie bei 100 ms Verzögerung?</h2>
+<p>Ein separater Versuch vergleicht einen kausalen Attention-Block mit einem MLP über gestapelte Messungen. Beide erhalten acht Tokens im Abstand von 20&nbsp;ms. Jedes Token trägt neun Sensorwerte und den letzten Stellbefehl. Das Fenster deckt 140&nbsp;ms zwischen ältestem und aktuellem Messzeitpunkt ab. Der Attention-Block mit einem Kopf und zwei Residualpfaden umfasst 1.619 Parameter, das MLP 1.618.</p>
+<p>Für beide Modelle erzeugt der expertengeführte Arm A exakt dieselben 28.800 Übergänge mit 100&nbsp;ms Verzögerung. 512 Adam-Updates lernen die nächste Sensoränderung. 1.536 weitere lernen den nächsten Expertenbefehl. Beide Modelle sehen dieselben Minibatch-Indizes mit Batchgrösse 48. Training und Test verwenden verschiedene Weltseeds.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Arm A · 100 ms</th><th>Seed 17</th><th>Seed 29</th><th>Seed 43</th><th>Gesamt</th></tr></thead><tbody><tr><th>Ein Attention-Block</th><td>34/64</td><td>38/64</td><td>30/64</td><td>102/192</td></tr><tr><th>Gestapeltes MLP</th><td>37/64</td><td>54/64</td><td>20/64</td><td>111/192</td></tr></tbody></table></div>
+<p>Auf B bestehen beide Methoden bei 100&nbsp;ms 0/192 Prüfungen. In dieser Stichprobe liegt das gestapelte MLP insgesamt vorn, der Vorteil wechselt mit dem Modellseed. Die Modelle dieser Zusatzstudie haben eine eigene Trainingsverteilung und eine eigene Gewichtsversion. <a href="data/history/summary.json">Versuchsbedingungen</a> · <a href="data/history/episodes.csv" download>Alle Einzelwerte</a> · <a href="data/history/attention-17-history.json">Lernzeit Attention</a> · <a href="data/history/stacked-17-history.json">Lernzeit MLP</a></p></section>
+<section id="pruefen"><h2>Den Versuch selbst prüfen</h2>
+<p>Das veröffentlichte Modell hat den Vertrag <code>werknull.2r.v1</code>. Sein SHA-256-Fingerabdruck umfasst Schema, feste Normalisierung und alle 915 Parameter im Little-Endian-f64-Format. A und B führen denselben Checkpoint mit 700 Adam-Updates aus. <a href="data/manifest.json">Manifest und Seedlisten</a> · <a href="data/contract.json">Physik- und Datenvertrag</a> · <a href="data/seeds/17/bc-ppo-worlds.csv">Trainingswelten der Imitation und anschliessenden PPO-Vergleichsphase</a> · <a href="data/late.json" download>Gewichte</a> · <a href="data/trajectory.jsonl" download>Erfahrungssequenz</a></p>
+<code class="hash">15590e0698db78fce72e45f0f6c2118ef41ba9dc589ccb1fafbb11b9d3877d3c</code>
+<p>In einer Arbeitskopie lässt sich die gezeigte Episode aus ihren Parametern neu erzeugen. Die Konfiguration verweist relativ zu ihrer eigenen Datei auf die Gewichte. Eine Kopie von <a href="data/example-encoder.json">example-encoder.json</a> bildet den 9-Bit-Versuch nach.</p>
+<pre><code>cargo run --release --locked -p werknull-study -- episode web/data/example-a.json /tmp/werknull-a.json
+cargo test --locked --release -p werknull-core -p werknull-study</code></pre>
+<p>Gleicher CPU-Backend, gleiche Version und identische Seeds reproduzieren die numerischen Ergebnisse. Im Referenzlauf von nativem Rust gegen V8/Wasm lag die grösste Differenz im Werkzeugfehler unter 0,000001&nbsp;mm über alle 151 Frames beider Arme. <a href="data/wasm-parity.json">Paritätsmessung</a></p>
+<h3>Durchsatz und Rechenort</h3>
+<p>Der CPU-Release-Build lief auf einem MacBook Air mit Apple M2 und 16&nbsp;GB Speicher. Die gemessene Physik erreichte rund 5,00&nbsp;Mio. Regelintervalle/s, jeweils mit vier Integrationsschritten. Sammlung und PPO-Optimierung zusammen erreichten rund 394.000 Umweltschritte/s. Bei Batch&nbsp;1 sank die mediane Inferenzzeit durch feste Aktivierungspuffer von 0,533 auf 0,364&nbsp;µs. Ein Loop über 32 unabhängige Beobachtungen benötigte im Median 12,14&nbsp;µs. Ein PPO-Rollout samt zwölf Adam-Updates dauerte im Median 0,752&nbsp;ms. Diese Messung lief headless auf einem CPU-Thread. Darstellung, Netzwerk und neue Dateioperationen sind getrennte Kosten. <a href="data/benchmark.json">Messaufbau, p50/p95 und Stichproben</a> · <a href="data/resources.json">Buildzeiten und gemessener Spitzenbedarf</a></p>
+<p>Die öffentliche Demo spielt aufgezeichnete native Zustände ab und berechnet alternative Hardwareversuche mit demselben Rust-Kern im Browser. Der private Worker sammelt und trainiert auf dem eigenen Rechner. Die Fähigkeitsbeschreibung gilt für zwei simulierte planare Arme, erreichbare stationäre Ziele und einen fest definierten Impuls. Aussagen über reale Hardware, Greifen oder freie Sprache erfordern andere Experimente.</p>
+</section></main></body></html>

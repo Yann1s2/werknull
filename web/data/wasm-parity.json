@@ -1,0 +1,1 @@
+{"A":{"max_error_delta_mm":1.2702816576393161e-9,"max_joint_delta_rad":6.298739307908363e-12,"hash_match":true,"same_success":true,"n_frames":151},"B":{"max_error_delta_mm":6.060929536033655e-10,"max_joint_delta_rad":9.744871576344849e-12,"hash_match":true,"same_success":true,"n_frames":151},"batch64_wall_ms":24.767791}

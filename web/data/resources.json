@@ -1,0 +1,51 @@
+{
+  "primary_study": {
+    "wall_s": 2.39,
+    "user_s": 2.37,
+    "system_s": 0.02,
+    "max_rss_bytes": 3817472
+  },
+  "history_study": {
+    "wall_s": 1.33,
+    "user_s": 1.32,
+    "system_s": 0.0,
+    "max_rss_bytes": 25624576
+  },
+  "adaptation_budget_study": {
+    "wall_s": 3.06,
+    "user_s": 2.83,
+    "system_s": 0.02,
+    "max_rss_bytes": 6373376
+  },
+  "clean_science_build_test_and_reproduction": {
+    "wall_s": 17.28,
+    "user_s": 31.02,
+    "system_s": 2.81,
+    "max_rss_bytes": 287801344
+  },
+  "conditions": {
+    "platform": "macOS 27.2 aarch64, Apple M2 8 CPU cores (4P+4E), 16 GB RAM",
+    "clock": "/usr/bin/time -l. CPU times may exceed wall time during parallel compilation. ms/us microbenchmarks are measured by Rust std::time::Instant.",
+    "fresh_build": "fresh project copy without target, cached registry, cargo --locked --offline, Rust 1.97.1",
+    "clean_science_native_test_build_s": 5.92,
+    "clean_native_study_cli_build_s_after_tests": 1.81,
+    "clean_wasm_build_s": 3.71,
+    "clean_science_target_disk_kib_after_build": 91200
+  },
+  "wasm_release_bytes": 266645,
+  "study_binary_bytes": 1069216,
+  "reproduction": {
+    "matching_artifacts": "Reference and adaptation weights, complete trainer at update 700, episodes, hardware sweeps, sequence study and B-budget study byte-identical; timing files excluded.",
+    "full_adaptation_budget_episode_count": 17920,
+    "core_and_study_tests_passed": 12,
+    "report_viewport_widths_px": [
+      390,
+      768,
+      1440
+    ],
+    "report_root_font_sizes_px": [
+      16,
+      24
+    ]
+  }
+}

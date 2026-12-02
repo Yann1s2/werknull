@@ -1,0 +1,64 @@
+{
+  "schema": "werknull.adaptation-budget.v1",
+  "question": "Wie viele neue Demonstrationen auf dem längeren Arm benötigt dieselbe Lernmethode?",
+  "locked_before_first_evaluation_utc": "2026-12-02T01:13:19Z",
+  "model_seeds": [
+    17,
+    29,
+    43,
+    71,
+    97
+  ],
+  "training_arm_A": {
+    "method": "BC",
+    "rollouts": 700,
+    "transitions": 105000,
+    "applies_to": "pretrained only"
+  },
+  "B_initializations": [
+    "pretrained",
+    "fresh"
+  ],
+  "B_demonstration_rollout_budgets": [
+    0,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "B_ppo_fork_budgets": [
+    0,
+    4
+  ],
+  "one_B_demonstration": {
+    "transitions": 150,
+    "adam_updates": 1
+  },
+  "one_B_ppo_rollout": {
+    "worlds": 2,
+    "transitions": 300,
+    "adam_updates": 12
+  },
+  "B_ppo_learning_rate": 1.2e-05,
+  "evaluation_world_seeds_inclusive": [
+    125000,
+    125063
+  ],
+  "tasks": [
+    "Reach",
+    "Impulse"
+  ],
+  "metrics": [
+    "success",
+    "end_error_mm",
+    "time_to_stable_s",
+    "saturation_fraction",
+    "work_j"
+  ],
+  "criterion": "At least 58/64 successes for each task and each of the five model seeds at the same discrete budget. Report first crossing and first budget with all sampled larger budgets also above threshold, separately for each PPO fork and initialization.",
+  "randomization": "Both B-initializations for one model seed use identical seeds for B world selection, transition noise, minibatch ordering and rollout sampling. Their closed-loop trajectories vary with policy. Each PPO fork starts from its own B checkpoint, with no influence on later BC budgets.",
+  "selection": "Fixed budgets and criteria. No model or hyperparameter selection on these 64 worlds. Each training seed contributes equal weight. Paired task results share worlds; no independence or significance assumption.",
+  "rule": "All episodes, including failures, are exported. No interpolation or extrapolation between sampled budgets."
+}

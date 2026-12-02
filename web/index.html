@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f1" />
+    <meta
+      name="description"
+      content="Ein visuelles Robotiklabor. Teste dieselbe gelernte Steuerung auf zwei Maschinen und untersuche ihre Messdaten."
+    />
+    <title>WERKNULL · Robotiklabor</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <link rel="stylesheet" href="./lab.css" />
+    <link rel="stylesheet" href="./research.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Versuch</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="wordmark" href="#pruefstand" aria-label="WERKNULL Prüfstand"
+          ><img src="./mark.svg" width="38" height="34" alt="" /><span
+            >WERKNULL</span
+          ></a
+        >
+        <nav aria-label="Laborbereiche">
+          <a data-route="pruefstand" href="#pruefstand">Prüfstand</a
+          ><a data-route="training" href="#training">Trainingssaal</a
+          ><a data-route="werkbank" href="#werkbank">Werkbank</a
+          ><a data-route="protokoll" href="#protokoll">Versuchsprotokoll</a>
+        </nav>
+        <a class="archive" href="#wissen" data-route="wissen"
+          ><span data-icon="book"></span> Bibliothek</a
+        >
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="intro"></div>
+      <div id="before"></div>
+      <section id="instrument" aria-label="Roboteransicht">
+        <div class="instrument-bar">
+          <div class="instrument-id">
+            <span data-icon="cube"></span><b id="scene-title">Simulationsraum</b
+            ><span class="divider"></span
+            ><span id="mode-chip" class="chip">Aufzeichnung</span>
+          </div>
+          <div class="view-actions">
+            <label class="cam" title="Kameraposition"
+              ><span data-icon="camera"></span
+              ><select aria-label="Kameraposition" id="camera">
+                <option value="overview">Perspektive</option>
+                <option value="workspace">Arbeitsraum</option>
+                <option value="front">Vorderansicht</option>
+                <option value="shoulder">Schulter</option>
+                <option value="elbow">Ellbogen</option>
+              </select></label
+            ><button
+              class="iconbtn"
+              id="expand"
+              title="Ansicht vergrössern"
+              aria-label="Ansicht vergrössern"
+            >
+              <span data-icon="expand"></span>
+            </button>
+          </div>
+        </div>
+        <div id="viewport">
+          <picture id="poster"
+            ><img
+              src="./media/referenz.jpg"
+              width="1322"
+              height="447"
+              alt="Die beiden simulierten Roboterarme im ersten gespeicherten Zustand des Versuchs."
+          /></picture>
+          <div id="stage"></div>
+          <div id="arm-labels" aria-hidden="true"></div>
+          <div class="stage-bottom">
+            <span class="scale"
+              ><i></i><span id="scale-text">Koordinaten in m</span></span
+            ><span id="scene-source">Rust · CPU</span>
+          </div>
+          <aside id="probe" hidden aria-label="Messsonde am Gelenk">
+            <header>
+              <strong id="probe-name"></strong
+              ><button id="probe-close" aria-label="Messsonde schliessen">
+                ×
+              </button>
+            </header>
+            <span class="micro" id="probe-tick"></span>
+            <div id="probe-values"></div>
+          </aside>
+          <div id="scene-loading">Versuch wird geladen …</div>
+        </div>
+        <div class="transport">
+          <button id="play" class="playbtn" aria-label="Wiedergabe starten">
+            <span data-icon="play"></span></button
+          ><button
+            id="rewind"
+            class="iconbtn"
+            title="Zum Start"
+            aria-label="Zum Start"
+          >
+            <span data-icon="rewind"></span>
+          </button>
+          <div class="time">
+            <strong id="now">0,00</strong><span> / </span
+            ><span id="end">3,00 s</span>
+          </div>
+          <input
+            id="scrub"
+            type="range"
+            min="0"
+            max="150"
+            step="1"
+            value="0"
+            aria-label="Gemeinsamer Zeitcursor"
+          /><select id="speed" aria-label="Wiedergabegeschwindigkeit">
+            <option value="0.25">0,25×</option>
+            <option value="0.5">0,5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option></select
+          ><button id="trace" class="toolbar-button" aria-pressed="false">
+            <span data-icon="path"></span><span>Werkzeugspur</span>
+          </button>
+        </div>
+      </section>
+      <div id="after"></div>
+    </main>
+    <footer>
+      <a class="footer-brand" href="#pruefstand">WERKNULL</a
+      ><span>Visuelles Robotiklabor</span
+      ><a href="#protokoll">Reproduzierbarkeit</a><a href="#wissen">Quellen</a>
+    </footer>
+    <div id="announce" role="status" class="sr"></div>
+    <dialog id="help">
+      <button class="close iconbtn" aria-label="Schliessen" autofocus>×</button>
+      <div id="help-body"></div>
+    </dialog>
+    <noscript
+      ><style>
+        #scene-loading,
+        .transport,
+        .view-actions {
+          display: none;
+        }
+      </style>
+      <p class="panel">
+        Für die interaktive Simulation benötigt dein Browser JavaScript.
+        <a href="./versuchsbericht.html">Vollständigen Versuchsbericht lesen</a>
+      </p></noscript
+    >
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

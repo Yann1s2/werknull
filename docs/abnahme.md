@@ -1,0 +1,45 @@
+# Arbeitsnachweis
+
+**Start des Baufensters** war der 2. Dezember 2026 um 02:00 Uhr MEZ. Getestet wurde auf einem MacBook Air mit Apple M2, 8 CPU-Kernen und 16 GB gemeinsamem Speicher. Der native Release-Build nutzt Rust 1.97.1 und f64. Die Wochenkontingentanzeige war für diesen Lauf nicht verfügbar.
+
+## Ergebnisse der Übergabeprüfungen
+
+| Abnahme | Durchgeführte Prüfung | Nachweis |
+| --- | --- | --- |
+| A | Frisches Browserprofil, Referenzquelle, nativer Modellhash, ein Klick zum Wasm-Vergleich | [Browserprüfung](../scripts/browser-acceptance.cjs) |
+| B, C | Echte Gradienten, geänderte Gewichte, finiter Adam-Zustand, untrainiert und trainiert am gleichen Ziel | [Lernchronik](../web/data/learning.json), [Einzelversuche](../web/data/results.csv) |
+| D | Eingefrorener A-Checkpoint auf B, separate Anpassung und Frischstart mit gepaarten Seeds | [Laufmanifest](../web/data/manifest.json), [Anpassungsbudgets](../web/data/b-budget/summary.json) |
+| E | 12/9/7 Bit, gestuftes Encodersignal, Reset zur Serie, 32 echte gepaarte Auswertungen mit JSON-Export | [Hardwareprüfung](../web/workbench.js), [vordefinierter Sweep](../web/data/hardware-sweep.csv) |
+| F | Zwei Browsertabs auf demselben Job, Offline-Schaltung, eingefrorener Frame und frischer Zustand nach Reconnect. Mehrfachstart derselben ID reserviert nur einen Job. | [Dienstprüfung](../scripts/service-acceptance.py) |
+| G | Kontrolliertes Stoppen, SIGKILL nach gespeichertem Update, Prozessneustart, bitgleiche Gewichte und Optimizerhistorie beim Vergleich mit ununterbrochener Referenz | [Dienstprüfung](../scripts/service-acceptance.py) |
+| H | Bekannte Grammatik kombiniert Aktion, Farbe und Zielort. Unbekannter Satz lässt den vorherigen Versuch stehen. | [Browserprüfung](../scripts/browser-acceptance.cjs) |
+| I | Alle 302 Referenzframes numerisch nachgerechnet, komplettes Training aus sauberer Quellkopie reproduziert, JSON-Dateien im Browser wieder geladen | [Reproduktion](experiments.md), [Wasm-Parität](../web/data/wasm-parity.json) |
+| J | Chromium mit 390, 768 und 1440 Pixeln, grosse Schrift, Tastatur, Quellen, Encoderwechsel, Auswertung und Dateiimport. Grafiksubsystem zusätzlich mit WebKit und Firefox geprüft. | [Renderabnahme](../web/scene/README.md) |
+| K | Getrennter Rust-Prozessbetrieb und Linux-Compose mit persistentem Jobvolume, begrenztem Worker und Healthchecks | [Betriebsanleitung](operation.md), [Containerprüfung](../scripts/container-acceptance.py) |
+| L | Modellhash, Zähler, Validierungsselektion, Testsplit, CPU-Backend, Präzision und Framezeiten dokumentiert | [CPU-Benchmark](../web/data/benchmark.json), [Browsermessung](../web/scene/benchmark-result.json) |
+
+## Designreview
+
+| Before | After | Why |
+| --- | --- | --- |
+| Bei schneller Wiedergabe konnte ein vor dem Start erfasster Browserzeitstempel einen negativen Frameindex liefern. | Der Zeitindex wird an beiden Episodengrenzen begrenzt. Kamera, Kurve und Messsonde verwenden denselben Index. | Die erste Bewegung bleibt bei jedem Neustart ein echter Simulationsframe. |
+| Am unteren Bildrand blieb wenig Platz zwischen Montageplatte und Transportleiste. Metall und Boden hatten ähnliche Helligkeit. | Die Kamera lässt Platz unter der Platte. Gerichtetes Licht und Kontaktschatten trennen die Bauteile vom Tisch. | Lager, Werkzeug und Grundfläche sind leichter auseinanderzuhalten. |
+| Bei grosser Schrift ragten Kurvenauswahl und Gelenkmetadaten rechts aus dem Panel. | Beschriftungen brechen um. Navigation bleibt horizontal bedienbar. | Alle Steuerelemente bleiben bei 390 Pixeln und 150 % Schrift erreichbar. |
+| Nach einem Schulterklick lagen die Zahlen unterhalb der Szene. | Eine schliessbare Messsonde entsteht am Gelenk und bleibt beim Scrubbing synchron. | Das Auge kann am ausgewählten Bauteil bleiben. |
+| Verdeckte Innenbauteile wurden bei geschlossener Schulter mitgezeichnet. | Das Gehäuse blendet verdeckte Innengeometrie aus. | 187 → 127 Drawcalls und 78 422 → 45 574 Dreiecke im gleichen Kamerazustand. |
+
+Auf Apple M2 mit Chromium und ANGLE Metal ergaben 276 gemessene Frameabstände bei 1260 × 470 CSS-Pixeln und DPR 1 für die optimierte Szene p50 16,6 ms und p95 18,3 ms. Die eingeschlossene ABBA-Messung dokumentiert die Streuung und getrennte CPU-Submitzeiten. Die Werkzeugspitze der Grafik stimmt an beiden Maschinen bis 2,23 × 10⁻¹⁶ m mit der nativen Vorwärtskinematik überein.
+
+## Geltungsbereich
+
+Die beiden Achsen bewegen sich in einer vertikalen Ebene. Weder Tischkontakt noch Greifen werden physikalisch berechnet. Die Arbeitsraumkamera zeigt auch unter die Tischdarstellung fallende Posen. Ein erfolgreich bewältigter Störversuch belegt das Wiederfinden des Ziels am Episodenende. Während des Stosses sind wesentlich grössere Fehler möglich. Die mechanische Arbeit summiert den modellierten Aktoraufwand in Joule. Für elektrische Batterieenergie wäre ein eigenes Verlustmodell erforderlich.
+
+Die Forschungsberichte unterscheiden Modellseeds, gepaarte Weltstarts und Auftragsmodi. Der Hostnachweis gilt für lokalen Mac- und Linux-Containerbetrieb. Cloudflare Pages liefert die öffentliche Leseansicht aus. Für die FCC-Einordnung wurden die Originalverfügungen geprüft. Die dynamische Übersichtsseite war beim Abruf mit HTTP 403 gesperrt. [Primärquellen und genauer Prüfstand](sources.md)
+
+Der Linux-Worker lief im Docker-Test ohne Zugriff auf das Jobvolume, mit 1 CPU und 192 MiB RAM. Nach SIGKILL bei Runde 2 las sein Ersatz den letzten bestätigten Zustand über TCP. Alle zwölf Runden endeten mit derselben Historie und demselben Gewichthash wie die ununterbrochene Referenz. Nach dem Neuerstellen beider Container waren alle 151 Frames weiterhin abrufbar.
+
+## Rechenmessung und Platz
+
+Das saubere native Wissenschaftsprojekt mit lokal vorhandenem Crate-Cache benötigte 17,28 s für Build, Tests und erneute Studien. Sein Buildverzeichnis belegte danach 91 200 KiB. Die Hauptstudie selbst lief 2,39 s und erreichte 3 817 472 Byte maximale Resident Set Size. Im Release-Benchmark massen wir 394 221 Trainings-Regelschritte/s inklusive PPO-/Adam-Optimierung sowie 5 002 814 reine Regelschritte/s. Eine einzelne Inferenz dauerte im Median 0,364 µs, p95 0,393 µs. [Rohmessungen](../web/data/benchmark.json) · [Speicher und Buildbedingungen](../web/data/resources.json)
+
+Die zusätzliche Aktivierungsansicht berechnet im Rust-Kern die beiden 24er-Schichten jedes eingefrorenen Validierungsrollouts. Ein Regressionstest vergleicht deren Aktionsausgänge an allen 150 Intervallen mit den tatsächlich im Folgeframe protokollierten Sollmomenten.

@@ -1,0 +1,9 @@
+[package]
+name = "werknull-study"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = "=1.0.229"
+werknull-core = {path = "../core"}
+serde_json = {version = "=1.0.154", features=["float_roundtrip"]}

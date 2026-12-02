@@ -1,0 +1,1 @@
+{"arm":"B","bc_rollouts":64,"demonstration_env_steps":9600,"local_optimizer_updates":208,"ppo_rollouts_of_2_worlds":12,"rl_env_steps":3600,"seed":29,"wall_s_including_validation":0.03324075,"weights_hash":"2174be9b71258fa9e3a94b74d112b6e18b31fc62fab2e9a1dd1aefb30435d4e7"}

@@ -1,0 +1,15 @@
+{
+  "name": "werknull-browser-checks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Optionale Browserabnahme des Rust-Labors",
+  "scripts": {
+    "test:browser": "node scripts/browser-acceptance.cjs",
+    "test:live": "node scripts/live-acceptance.cjs",
+    "test:wasm": "node scripts/verify-wasm.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0-alpha-2026-11-18"
+  }
+}

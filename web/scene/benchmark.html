@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../fonts/fonts.css" />
+    <title>Browsermessung · WERKNULL</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        font-family: Barlow, system-ui, sans-serif;
+        color: #242b23;
+        background: #f7f7ef;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1300px;
+        margin: auto;
+        padding: 1.3rem 20px 3rem;
+      }
+      a {
+        color: #28544c;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.3rem);
+        letter-spacing: -0.055em;
+        line-height: 1.04;
+        margin: 1.3rem 0 0.65rem;
+      }
+      p {
+        line-height: 1.45;
+        max-width: 53rem;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        padding: 0.6rem 1rem;
+        background: #f46c30;
+        color: #20251d;
+        border: 1px solid #b95020;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: progress;
+        opacity: 0.65;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #316466;
+        outline-offset: 3px;
+      }
+      #stage {
+        height: 470px;
+        max-width: 1260px;
+        width: 100%;
+        background: #d5d7cb;
+        position: relative;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      #result {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #eeefe6;
+        padding: 1rem;
+      }
+      #file[hidden],
+      #result[hidden],
+      #stage[hidden] {
+        display: none;
+      }
+      @media (max-width: 650px) {
+        #stage {
+          height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="../#protokoll">Zum Versuchsprotokoll</a>
+      <h1>Browser-Frametimes messen</h1>
+      <p>
+        Diese Messung spielt das aufgezeichnete Armpaar viermal auf deinem Grafikgerät ab. Zwei Durchgänge
+        zeichnen Bauteile im geschlossenen Motor mit. Zwei blenden sie aus. Halte den Tab während der Messung im
+        Vordergrund.
+      </p>
+      <button type="button" id="start">Messung starten</button>
+      <p id="status" role="status"></p>
+      <div id="stage" hidden></div>
+      <pre id="result" hidden></pre>
+      <a id="file" download="werknull-browsermessung.json" hidden>Rohmessung als JSON</a>
+    </main>
+    <script type="module" src="./benchmark.js"></script>
+  </body>
+</html>

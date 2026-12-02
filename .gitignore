@@ -1,0 +1,6 @@
+/target/
+/var/
+.DS_Store
+.env
+.wrangler/
+node_modules/

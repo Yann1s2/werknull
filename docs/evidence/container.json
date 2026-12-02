@@ -1,0 +1,17 @@
+{
+  "platform": "linux",
+  "image": "sha256:baa517d76987b65053e0ffc3d1f68d134b19cef76fe7bcb9fbcc10a7d353d919",
+  "worker_command": [
+    "network-worker"
+  ],
+  "worker_has_job_volume": false,
+  "worker_memory": 201326592,
+  "worker_cpu": 1,
+  "kill_after": 2,
+  "resume_count": 1,
+  "iterations": 12,
+  "weight_hash": "6db1fd26261c46a1131671de3f3daa4bd6c7e24ad202e7e87363e8c8c0407c7e",
+  "matching_history": true,
+  "complete_recreate": true,
+  "retained_frames": 151
+}

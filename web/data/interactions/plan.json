@@ -1,0 +1,11 @@
+{
+  "schema":"werknull.factorial.v1",
+  "primary_model":"frozen late.json, model seed 17",
+  "arm":"A",
+  "worlds_inclusive":[94000,94031],
+  "tasks":["Reach","Impulse"],
+  "encoder_grid":{"bits":[8,9,10,12],"delay_ms":[0,20,40,60,80,100]},
+  "load_grid":{"limit_nm":[1,1.5,2,4,8],"payload_kg":[0,0.0125,0.025,0.05]},
+  "question":"Bleiben zwei einzeln bestandene Hardwareänderungen gemeinsam stabil?",
+  "analysis":"Evaluate all cells on paired starts, with standard values for any hardware property outside the current two-factor grid. Report raw successes and terminal errors; combinations with 32/32 in both one-factor reference cells and fewer than 32/32 in their joint cell are counted without further model selection."
+}

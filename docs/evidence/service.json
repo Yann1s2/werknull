@@ -1,0 +1,20 @@
+[
+  {
+    "check": "Warteschlange, konkurrierende Wiederholung, Konflikt und Schrittlimit"
+  },
+  {
+    "check": "Worker-SIGKILL, Serverneustart, vollst\u00e4ndiger Resume",
+    "saved_iteration": 2,
+    "weight_hash": "ab8355f00048783d5056f09f7985fafbff75461b40d43cb20447439e69093eec"
+  },
+  {
+    "check": "Anpassung einer Kopie, kontrollierter Abbruch und lesbare Gewichte",
+    "saved_iterations": 2
+  },
+  {
+    "check": "Abbruch vor dem Start und tats\u00e4chlicher Fehlerzustand"
+  },
+  {
+    "check": "Speichergrenze 24 und Duplikaterkennung bei vollem Archiv"
+  }
+]

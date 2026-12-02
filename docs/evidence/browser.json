@@ -1,0 +1,274 @@
+{
+  "checks": 67,
+  "errors": [],
+  "log": [
+    {
+      "width": 1440,
+      "label": "Prüfstand passt in das Fenster"
+    },
+    {
+      "width": 1440,
+      "label": "Frisches Profil liest Referenz-Replay"
+    },
+    {
+      "width": 1440,
+      "label": "Erklärung offen"
+    },
+    {
+      "width": 1440,
+      "label": "Zeitcursor und Gelenkwert synchron"
+    },
+    {
+      "width": 1440,
+      "label": "Maximum der Abweichung gefunden"
+    },
+    {
+      "width": 1440,
+      "label": "Unbekannter Auftrag abgewiesen"
+    },
+    {
+      "width": 1440,
+      "label": "Keine neue Konfiguration nach unbekanntem Auftrag"
+    },
+    {
+      "width": 1440,
+      "label": "Grammatik übersetzt Verb, Position, Farbe"
+    },
+    {
+      "width": 1440,
+      "label": "Ein Klick dupliziert 12→9 Bit"
+    },
+    {
+      "width": 1440,
+      "label": "Werkbank passt in das Fenster"
+    },
+    {
+      "width": 1440,
+      "label": "Hardwarediagnose am gewählten Frame"
+    },
+    {
+      "width": 1440,
+      "label": "32 Paare tatsächlich berechnet"
+    },
+    {
+      "width": 1440,
+      "label": "Paarweiser Export vollständig"
+    },
+    {
+      "width": 1440,
+      "label": "Baseline wiederhergestellt"
+    },
+    {
+      "width": 1440,
+      "label": "Originalquelle öffnet sich per Fakt"
+    },
+    {
+      "width": 1440,
+      "label": "Bibliothek passt in das Fenster"
+    },
+    {
+      "width": 1440,
+      "label": "Lernchronik und Validierung geladen"
+    },
+    {
+      "width": 1440,
+      "label": "Trainingssaal passt in das Fenster"
+    },
+    {
+      "width": 1440,
+      "label": "Filter verwendet echte Seedgruppe"
+    },
+    {
+      "width": 1440,
+      "label": "Versuchsprotokoll passt in das Fenster"
+    },
+    {
+      "width": 1440,
+      "label": "Untrainiertes und trainiertes Modell mit gleichem Seed exportiert"
+    },
+    {
+      "width": 1440,
+      "label": "Eigene Datei abspielbar"
+    },
+    {
+      "width": 768,
+      "label": "Prüfstand passt in das Fenster"
+    },
+    {
+      "width": 768,
+      "label": "Frisches Profil liest Referenz-Replay"
+    },
+    {
+      "width": 768,
+      "label": "Erklärung offen"
+    },
+    {
+      "width": 768,
+      "label": "Zeitcursor und Gelenkwert synchron"
+    },
+    {
+      "width": 768,
+      "label": "Maximum der Abweichung gefunden"
+    },
+    {
+      "width": 768,
+      "label": "Unbekannter Auftrag abgewiesen"
+    },
+    {
+      "width": 768,
+      "label": "Keine neue Konfiguration nach unbekanntem Auftrag"
+    },
+    {
+      "width": 768,
+      "label": "Grammatik übersetzt Verb, Position, Farbe"
+    },
+    {
+      "width": 768,
+      "label": "Ein Klick dupliziert 12→9 Bit"
+    },
+    {
+      "width": 768,
+      "label": "Werkbank passt in das Fenster"
+    },
+    {
+      "width": 768,
+      "label": "Hardwarediagnose am gewählten Frame"
+    },
+    {
+      "width": 768,
+      "label": "32 Paare tatsächlich berechnet"
+    },
+    {
+      "width": 768,
+      "label": "Paarweiser Export vollständig"
+    },
+    {
+      "width": 768,
+      "label": "Baseline wiederhergestellt"
+    },
+    {
+      "width": 768,
+      "label": "Originalquelle öffnet sich per Fakt"
+    },
+    {
+      "width": 768,
+      "label": "Bibliothek passt in das Fenster"
+    },
+    {
+      "width": 768,
+      "label": "Lernchronik und Validierung geladen"
+    },
+    {
+      "width": 768,
+      "label": "Trainingssaal passt in das Fenster"
+    },
+    {
+      "width": 768,
+      "label": "Filter verwendet echte Seedgruppe"
+    },
+    {
+      "width": 768,
+      "label": "Versuchsprotokoll passt in das Fenster"
+    },
+    {
+      "width": 768,
+      "label": "Untrainiertes und trainiertes Modell mit gleichem Seed exportiert"
+    },
+    {
+      "width": 768,
+      "label": "Eigene Datei abspielbar"
+    },
+    {
+      "width": 390,
+      "label": "Prüfstand passt in das Fenster"
+    },
+    {
+      "width": 390,
+      "label": "Frisches Profil liest Referenz-Replay"
+    },
+    {
+      "width": 390,
+      "label": "Erklärung offen"
+    },
+    {
+      "width": 390,
+      "label": "Zeitcursor und Gelenkwert synchron"
+    },
+    {
+      "width": 390,
+      "label": "Maximum der Abweichung gefunden"
+    },
+    {
+      "width": 390,
+      "label": "Unbekannter Auftrag abgewiesen"
+    },
+    {
+      "width": 390,
+      "label": "Keine neue Konfiguration nach unbekanntem Auftrag"
+    },
+    {
+      "width": 390,
+      "label": "Grammatik übersetzt Verb, Position, Farbe"
+    },
+    {
+      "width": 390,
+      "label": "Ein Klick dupliziert 12→9 Bit"
+    },
+    {
+      "width": 390,
+      "label": "Werkbank passt in das Fenster"
+    },
+    {
+      "width": 390,
+      "label": "Hardwarediagnose am gewählten Frame"
+    },
+    {
+      "width": 390,
+      "label": "32 Paare tatsächlich berechnet"
+    },
+    {
+      "width": 390,
+      "label": "Paarweiser Export vollständig"
+    },
+    {
+      "width": 390,
+      "label": "Baseline wiederhergestellt"
+    },
+    {
+      "width": 390,
+      "label": "Originalquelle öffnet sich per Fakt"
+    },
+    {
+      "width": 390,
+      "label": "Bibliothek passt in das Fenster"
+    },
+    {
+      "width": 390,
+      "label": "Lernchronik und Validierung geladen"
+    },
+    {
+      "width": 390,
+      "label": "Trainingssaal passt in das Fenster"
+    },
+    {
+      "width": 390,
+      "label": "Filter verwendet echte Seedgruppe"
+    },
+    {
+      "width": 390,
+      "label": "Versuchsprotokoll passt in das Fenster"
+    },
+    {
+      "width": 390,
+      "label": "Untrainiertes und trainiertes Modell mit gleichem Seed exportiert"
+    },
+    {
+      "width": 390,
+      "label": "Eigene Datei abspielbar"
+    },
+    {
+      "width": 390,
+      "label": "Prüfstand bei 150% Schrift passt in das Fenster"
+    }
+  ]
+}

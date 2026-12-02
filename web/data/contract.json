@@ -1,0 +1,72 @@
+{
+  "id": "werknull.2r.v1",
+  "release": "werknull-core 0.1.0",
+  "coordinate_frame": {
+    "origin": "shoulder joint centre",
+    "axes": ["x right, metres", "y up, metres"],
+    "joint_order": ["q0 absolute counterclockwise from +x", "q1 relative counterclockwise to link 1"],
+    "forward_kinematics": ["x=L0*cos(q0)+L1*cos(q0+q1)", "y=L0*sin(q0)+L1*sin(q0+q1)"]
+  },
+  "physics": {
+    "control_interval_s": 0.02, "substep_s": 0.005, "substeps_per_control_interval": 4,
+    "integrator": "semi-implicit Euler", "gravity_m_s2": 9.81,
+    "joint_limits_rad": [[-0.4,2.65],[-2.8,0.10]], "stop": "perfectly inelastic joint limit",
+    "A": {"length_m":[0.28,0.23],"mass_kg":[0.78,0.44],"com_fraction":[0.48,0.48],"inertia_added_to_mL2_over12_kg_m2":[0.008,0.004],"viscous_friction_nm_s_per_rad":[0.18,0.095]},
+    "B": {"length_m":[0.32,0.26],"mass_kg":[0.91,0.52],"com_fraction":[0.52,0.55],"inertia_added_to_mL2_over12_kg_m2":[0.012,0.006],"viscous_friction_nm_s_per_rad":[0.22,0.105]},
+    "payload": "point mass at the tool enters mass matrix, Coriolis and gravity terms",
+    "actuator_map": "normalized actions [-1,1] scaled by [10,4.5] Nm, then saturated by [torque_nm,0.45*torque_nm]",
+    "encoder": "uniform quantization over one revolution. Delay reads the 5 ms physical ring history; off-grid sampling linearly interpolates the analogue angle before quantization.",
+    "initial_history": "stationary at reset angle",
+    "sensor_velocity": "backward difference of two quantized delayed readings 20 ms apart"
+  },
+  "observation": {
+    "policy": ["sin(encoder q0)", "cos(encoder q0)", "sin(encoder q1)", "cos(encoder q1)", "encoder dq0 / (5 rad/s)", "encoder dq1 / (5 rad/s)", "6 per metre * (goal.x - calibrated_fk(encoder).x)", "6 per metre * (goal.y - calibrated_fk(encoder).y)", "1 for Impulse, 0 for Reach"],
+    "normalization": "fixed.si.v1",
+    "simulator_only": ["true joint angles and velocities", "true tool speed and error", "true dynamics and payload", "time of external disturbance"],
+    "kinematic_calibration": "correct link lengths are used to derive the observed tool error on each arm"
+  },
+  "model": {
+    "shape": [9,24,24,3], "parameters": 915,
+    "hidden": "tanh", "outputs":["latent mean shoulder","latent mean elbow","state value"],
+    "inference": "tanh of both latent means; the value output is excluded from action selection",
+    "training_distribution": "independent Gaussian components, fixed latent std=0.18; tanh transform, sampled latent retained for exact transformed log likelihood",
+    "layout": "affine layers concatenated; one contiguous row per output unit, all input coefficients followed by bias",
+    "hash": "SHA-256(utf8(schema) || NUL || utf8(normalization) || NUL || weights encoded as little-endian float64 in layout order)",
+    "checkpoint_counter": "optimizer_steps includes inherited A steps. Warmstarting an adaptation resets local Adam moments; serializing Trainer preserves moments, RNG and progress at update boundaries."
+  },
+  "episode": {
+    "control_intervals":150, "frame_count":151, "horizon_s":3.0,
+    "target_x_m":[0.23,0.39], "target_y_m":[0.14,0.28],
+    "full_reset_q0_rad":[1.1,1.7], "full_reset_q1_rad":[-2.25,-1.3], "reset_dq_rad_s":[0,0],
+    "task_modes":["Reach","Impulse"], "impulse_external_nm":[2.4,-1.2], "impulse_time_s_half_open":[1.2,1.3],
+    "reward": "0.3 -0.006*error_mm -0.15*min(speed_m_s,4) -0.008*(u0^2+u1^2)",
+    "success": "terminal hold >=15 consecutive eligible control intervals; error <=20 mm and speed <=0.085 m/s at every endpoint. For Impulse the eligible interval starts after the disturbance.",
+    "time_to_stable_s": "for an episode that passes terminal hold: first completed 15-interval window; null for failures",
+    "work_j": "sum over joints and substeps of abs(delivered torque * angular displacement)",
+    "saturation_fraction": "number of saturated joint commands divided by total joint commands",
+    "termination": "no true terminal event, time-limit truncation only; bootstrap on final pre-reset observation"
+  },
+  "training": {
+    "rng": "SplitMix64, 53-bit uniforms, Box-Muller normals",
+    "training_world_range_inclusive":[1000000,1000999999],
+    "world_ledgers":"seeds/{17,29,43}/{bc-ppo,ppo,ppo-matched,adapted,fresh-b}-worlds.csv",
+    "validation_world_seeds_inclusive":[60000,60015],
+    "test_world_seeds_inclusive":[81000,81031],
+    "curriculum":"start angles interpolate from reference inverse kinematics on A toward the full reset sample; spread=min(1,0.55+completed_rollouts/90)",
+    "teacher":"inverse kinematics with negative elbow solution and computed-torque PD, Kp=52, Kd=14.5; expert sees true state",
+    "bc":"one 150-transition rollout per Adam update, latent mean regression to atanh(expert), learning rate 0.0017, per-step expert actions disturbed by Gaussian sigma 0.10 and a schedule of partial student roll-ins",
+    "ppo":{"worlds_per_rollout":2,"env_steps_per_rollout":300,"epochs":3,"minibatch":75,"adam_steps_per_rollout":12,"gamma":0.98,"gae_lambda":0.94,"clip":0.2,"critic_loss_coefficient":0.05,"learning_rate_scratch":0.00045,"learning_rate_after_bc":0.000012},
+    "adam":{"beta1":0.9,"beta2":0.999,"eps":1e-8,"global_gradient_norm_clip":1.0},
+    "backend":"own f64 CPU affine and tanh primitives; reverse-mode layer tape and forward-mode scalar automatic differentiation. Serde 1.0.229, serde_json 1.0.154, sha2 0.10.9 for serialization and hashing."
+  },
+  "experience": {
+    "format": "JSON Lines; one transition per control interval",
+    "fields": {"tick":"pre-action control index","task":"instruction mode","obs":"policy input before action","action":"normalized action sent to actuators","next_obs":"policy input after one control interval","true_next":"post-action diagnostic Frame","reward":"dense reward","terminated":"false","truncated":"true on the final time-limit transition"}
+  },
+  "frame": {
+    "tick":"completed control intervals","t_s":"tick * 0.02","q_rad":"true angles","dq_rad_s":"true angular velocities",
+    "encoder_rad":"delayed and quantized angles at this tick","requested_nm":"command held during preceding control interval","delivered_nm":"saturated command held in preceding control interval",
+    "tip_m":"true forward kinematics at this tick","error_mm":"true tool distance to target","speed_m_s":"true Cartesian tool speed"
+  },
+  "reference_tolerance":{"native_same_release_same_host":"deterministic files are byte-identical","native_vs_wasm_reference_frames":{"abs_error_mm":1e-6,"abs_joint_rad":1e-7}}
+}
