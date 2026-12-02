@@ -4,3 +4,6 @@ resolver = "2"
 
 [profile.release]
 opt-level = 3
+
+[patch.crates-io]
+tiny_http = { path = "vendor/tiny_http" }

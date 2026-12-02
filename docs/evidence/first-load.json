@@ -1,0 +1,215 @@
+{
+  "environment": "macOS, Apple M2, Chromium 159, 1440 \u00d7 980, reduced motion, fresh browser and fresh native worker/server per trial, no cache. Measured from page.goto() to the complete load event. Concurrent project workload.",
+  "original": [
+    {
+      "port": 8290,
+      "load_ms": 797
+    },
+    {
+      "port": 8291,
+      "load_ms": 374
+    },
+    {
+      "port": 8292,
+      "load_ms": 3735
+    },
+    {
+      "port": 8293,
+      "load_ms": 235
+    },
+    {
+      "port": 8294,
+      "timeout_ms": 13000
+    },
+    {
+      "port": 8295,
+      "load_ms": 247
+    },
+    {
+      "port": 8296,
+      "load_ms": 213
+    },
+    {
+      "port": 8297,
+      "load_ms": 211
+    },
+    {
+      "port": 8298,
+      "timeout_ms": 13000
+    },
+    {
+      "port": 8299,
+      "timeout_ms": 13000
+    },
+    {
+      "port": 8300,
+      "load_ms": 226
+    },
+    {
+      "port": 8301,
+      "load_ms": 211
+    }
+  ],
+  "patched": [
+    {
+      "port": 8200,
+      "load_ms": 219
+    },
+    {
+      "port": 8201,
+      "load_ms": 214
+    },
+    {
+      "port": 8202,
+      "load_ms": 226
+    },
+    {
+      "port": 8203,
+      "load_ms": 225
+    },
+    {
+      "port": 8204,
+      "load_ms": 223
+    },
+    {
+      "port": 8205,
+      "load_ms": 246
+    },
+    {
+      "port": 8206,
+      "load_ms": 222
+    },
+    {
+      "port": 8207,
+      "load_ms": 221
+    },
+    {
+      "port": 8208,
+      "load_ms": 214
+    },
+    {
+      "port": 8209,
+      "load_ms": 211
+    },
+    {
+      "port": 8210,
+      "load_ms": 214
+    },
+    {
+      "port": 8211,
+      "load_ms": 229
+    },
+    {
+      "port": 8212,
+      "load_ms": 238
+    },
+    {
+      "port": 8213,
+      "load_ms": 247
+    },
+    {
+      "port": 8214,
+      "load_ms": 230
+    },
+    {
+      "port": 8215,
+      "load_ms": 217
+    },
+    {
+      "port": 8216,
+      "load_ms": 218
+    },
+    {
+      "port": 8217,
+      "load_ms": 232
+    },
+    {
+      "port": 8218,
+      "load_ms": 2023
+    },
+    {
+      "port": 8219,
+      "load_ms": 591
+    },
+    {
+      "port": 8220,
+      "load_ms": 216
+    },
+    {
+      "port": 8221,
+      "load_ms": 237
+    },
+    {
+      "port": 8222,
+      "load_ms": 425
+    },
+    {
+      "port": 8223,
+      "load_ms": 222
+    },
+    {
+      "port": 8224,
+      "load_ms": 229
+    },
+    {
+      "port": 8225,
+      "load_ms": 213
+    },
+    {
+      "port": 8226,
+      "load_ms": 213
+    },
+    {
+      "port": 8227,
+      "load_ms": 209
+    },
+    {
+      "port": 8228,
+      "load_ms": 226
+    },
+    {
+      "port": 8229,
+      "load_ms": 213
+    },
+    {
+      "port": 8230,
+      "load_ms": 206
+    },
+    {
+      "port": 8231,
+      "load_ms": 214
+    },
+    {
+      "port": 8232,
+      "load_ms": 215
+    },
+    {
+      "port": 8233,
+      "load_ms": 236
+    },
+    {
+      "port": 8234,
+      "load_ms": 213
+    },
+    {
+      "port": 8235,
+      "load_ms": 231
+    },
+    {
+      "port": 8236,
+      "load_ms": 209
+    },
+    {
+      "port": 8237,
+      "load_ms": 215
+    },
+    {
+      "port": 8238,
+      "load_ms": 233
+    },
+    {
+      "port": 8239,
+      "load_ms": 305
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "job_budget_s": 900,
+  "worker_killed_after_saved_iteration": 1,
+  "elapsed_at_terminal_s": 902.026,
+  "resumed_iteration": 1,
+  "state": "gestoppt",
+  "model_hash": "d5fd71a0beac4fb325b6ab0c3655baac33a0123ec3ea14f3490104f6684f6fae",
+  "wall_limit": true,
+  "condition": "Restored worker after 902 seconds of real elapsed time, across downtime."
+}

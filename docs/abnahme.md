@@ -52,3 +52,7 @@ Ein separater Stillstandsversuch stellte beide Maschinen auf dieselben 64 neuen 
 Chromium, WebKit und Firefox öffneten das lokale MP4, prüften alle 302 Referenzframes und zeigten die 48 rekonstruierten Netzaktivierungen. In jeder Engine wurden die Getriebeansicht, beide Hardwarearme und der Auftrag «Halte über dem gelben Feld» bedient. Der private HTTP-Server unterstützt die von WebKit verwendeten partiellen Byteanforderungen.
 
 Der automatisierte Barrierefreiheitstest mit axe-core 4.14.1 fand in sechs Labor- und Berichtsansichten bei 390 und 1440 Pixeln nach der Korrektur keine Regelverletzung. Nicht automatisch entscheidbare Regeln sind pro Seite im [Prüfprotokoll](evidence/accessibility.json) aufgeführt. Die direkten Tests umfassen zusätzlich Tastatur, Vergrösserung, Scrubbing und Messwerttabellen.
+
+Beim Echtzeittest wurde der Worker nach der ersten gespeicherten Runde beendet und erst nach Ablauf der 15 Minuten neu gestartet. 902,026 Sekunden nach Jobbeginn lag der terminale Status «gestoppt» mit derselben Rundenzahl und lesbarem Modell vor. [Wandzeitnachweis](evidence/wall-limit.json)
+
+Bei 3 von 12 frischen Browser-/Dienststarts des ursprünglichen HTTP-Readers blieben Bildressourcen länger als 13 Sekunden ausstehend. Nach der Korrektur wurden alle 40 Erstaufrufe vollständig geladen. Der Median lag bei 222 ms, das Maximum bei 2023 ms. `node scripts/cold-starts.cjs 12` wiederholt die Prüfung mit neuen privaten Diensten und Browserprofilen. [Einzelmessungen](evidence/first-load.json)
