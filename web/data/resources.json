@@ -32,8 +32,8 @@
     "clean_wasm_build_s": 3.71,
     "clean_science_target_disk_kib_after_build": 91200
   },
-  "wasm_release_bytes": 266645,
-  "study_binary_bytes": 1069216,
+  "wasm_release_bytes": 267043,
+  "study_binary_bytes": 1086704,
   "reproduction": {
     "matching_artifacts": "Reference and adaptation weights, complete trainer at update 700, episodes, hardware sweeps, sequence study and B-budget study byte-identical; timing files excluded.",
     "full_adaptation_budget_episode_count": 17920,

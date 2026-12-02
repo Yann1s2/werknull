@@ -15,6 +15,11 @@
     "check": "Abbruch vor dem Start und tats\u00e4chlicher Fehlerzustand"
   },
   {
+    "check": "Archivieren beim Lesen und Wiederherstellen",
+    "moves": 1200,
+    "concurrent_lists": 1952
+  },
+  {
     "check": "Speichergrenze 24 und Duplikaterkennung bei vollem Archiv"
   }
 ]

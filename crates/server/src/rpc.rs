@@ -117,15 +117,14 @@ impl Control {
                 &self.root.join("worker.json"),
                 &json!({"updated":jobs::now(),"transport":"tcp"}),
             )?;
-            for dir in jobs::dirs(&self.root)? {
-                let summary = jobs::summary(&dir)?;
+            for (dir, summary) in jobs::summaries(&self.root)? {
                 if !matches!(
                     summary["state"].as_str(),
                     Some("wartend" | "läuft" | "stoppt")
                 ) {
                     continue;
                 }
-                let config: Config = jobs::read(&dir.join("config.json"))?;
+                let config: Config = serde_json::from_value(summary["config"].clone())?;
                 let attempts_path = dir.join("attempts.json");
                 let attempts = if attempts_path.exists() {
                     jobs::read::<u32>(&attempts_path)?

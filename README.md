@@ -10,7 +10,7 @@ Der öffentliche Trainingssaal enthält echte Aufzeichnungen vom Apple-M2-Worker
 
 ## Selbst trainieren
 
-Voraussetzungen sind Git, Rustup und eine CPU. Der Workspace fixiert Rust 1.97.1, Cargo.lock die Crate-Versionen. Für den nativen Einstieg genügen die bereits enthaltenen Browserassets.
+Voraussetzungen sind Git, Rustup und eine CPU. Der Workspace fixiert Rust 1.97.1, Cargo.lock die Crate-Versionen. Für den nativen Einstieg genügen die bereits enthaltenen Browserassets. Auf dem M2 dauerte die erste saubere Prüfung der Wissenschaftskomponenten mit vorhandenem Crate-Cache 17,28 s. Das Buildverzeichnis belegte danach rund 89 MiB. [Messbedingungen](web/data/resources.json)
 
 ```sh
 git clone https://github.com/Yann1s2/werknull.git

@@ -36,6 +36,15 @@ export async function show(ctx) {
     clearTimeout(timer);
     epoch++;
   });
+  const disconnected = () => {
+    if (alive && view === "live") {
+      v.chip("Verbindung unterbrochen");
+      $("telemetry-state").textContent =
+        "Verbindung unterbrochen · letzter vollständiger Zustand";
+    }
+  };
+  window.addEventListener("offline", disconnected);
+  ctx.clean(() => window.removeEventListener("offline", disconnected));
   const active = (e) =>
     alive && version === rev() && (e == null || epoch === e);
   learning ??= await json("./data/learning.json");

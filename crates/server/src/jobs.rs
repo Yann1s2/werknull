@@ -71,13 +71,30 @@ pub fn dirs(root: &Path) -> Result<Vec<PathBuf>> {
 }
 pub fn summary(dir: &Path) -> Result<Value> {
     let config: Config = read(&dir.join("config.json"))?;
-    let mut status: Value =
-        read(&dir.join("status.json")).unwrap_or(json!({"state":"wartend","iteration":0}));
+    let mut status: Value = match fs::read(dir.join("status.json")) {
+        Ok(bytes) => serde_json::from_slice(&bytes)?,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound && dir.join("config.json").is_file() => {
+            json!({"state":"wartend","iteration":0})
+        }
+        Err(e) => return Err(e.into()),
+    };
     if dir.join("stop").exists() && matches!(status["state"].as_str(), Some("läuft" | "wartend")) {
         status["state"] = json!("stoppt");
     }
     status["config"] = json!(config);
     Ok(status)
+}
+/// A completed directory can be moved to an archive between enumeration and reading.
+pub fn summaries(root: &Path) -> Result<Vec<(PathBuf, Value)>> {
+    let mut result = Vec::new();
+    for dir in dirs(root)? {
+        match summary(&dir) {
+            Ok(state) => result.push((dir, state)),
+            Err(_) if !dir.join("config.json").is_file() => continue,
+            Err(e) => return Err(e),
+        }
+    }
+    Ok(result)
 }
 pub fn start(root: &Path, cfg: &Config, web: &Path) -> Result<(u16, Value)> {
     if !cfg.validate() {
@@ -212,7 +229,7 @@ pub fn run(
                            target: [f64; 2],
                            seed: u64,
                            task: werknull_core::Task| {
-            if watch && frame.tick % 5 == 0 && !dir.join("stop").exists() {
+            if watch && frame.tick.is_multiple_of(5) && !dir.join("stop").exists() {
                 thread::sleep(Duration::from_millis(35));
             }
             if live_error.is_none() && last.elapsed() >= Duration::from_millis(95) {
@@ -278,13 +295,12 @@ pub fn work(root: &Path) -> Result<()> {
             &root.join("worker.json"),
             &json!({"updated":now(),"pid":std::process::id()}),
         )?;
-        for dir in dirs(root)? {
-            let current = summary(&dir)?;
+        for (dir, current) in summaries(root)? {
             if matches!(
                 current["state"].as_str(),
                 Some("wartend" | "läuft" | "stoppt")
             ) {
-                let cfg: Config = read(&dir.join("config.json"))?;
+                let cfg: Config = serde_json::from_value(current["config"].clone())?;
                 if let Err(e) = run(&dir, &cfg, root, |_| Ok(())) {
                     write(
                         &dir.join("status.json"),

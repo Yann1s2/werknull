@@ -1435,3 +1435,4 @@ select {
     height: 17px;
   }
 }
+.intro .eyebrow{flex-wrap:wrap;column-gap:.55rem;row-gap:.2rem}.intro .eyebrow span{white-space:nowrap;overflow-wrap:normal}

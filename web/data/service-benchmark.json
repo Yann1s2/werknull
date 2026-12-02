@@ -1,0 +1,488 @@
+{
+  "schema": "werknull.service-benchmark.v1",
+  "conditions": "Native M2, Rust release, one worker, persistent per-round state, concurrent project workload. Samples via HTTP; included pair of polls excludes HTTP headers. RSS sampled via ps, not a kernel high-water mark.",
+  "rows": [
+    {
+      "seed": 601,
+      "pace": "fast",
+      "observers": 0,
+      "iterations": 120,
+      "active_s": 0.33,
+      "request_to_terminal_s": 0.551272125216201,
+      "env_steps": 36000,
+      "persisted_env_steps_per_s": 109090.90909090909,
+      "optimizer_steps": 1440,
+      "hash": "9bb253545447b72933fa7c67e40b5e45aa1b1e645335c6b3c7b5f527a89c110c",
+      "max_sampled_server_rss_bytes": 2899968,
+      "max_sampled_worker_rss_bytes": 3391488,
+      "job_bytes": 159706,
+      "viewers": []
+    },
+    {
+      "seed": 601,
+      "pace": "fast",
+      "observers": 1,
+      "iterations": 120,
+      "active_s": 0.281,
+      "request_to_terminal_s": 0.4691820831503719,
+      "env_steps": 36000,
+      "persisted_env_steps_per_s": 128113.8790035587,
+      "optimizer_steps": 1440,
+      "hash": "9bb253545447b72933fa7c67e40b5e45aa1b1e645335c6b3c7b5f527a89c110c",
+      "max_sampled_server_rss_bytes": 3014656,
+      "max_sampled_worker_rss_bytes": 3440640,
+      "job_bytes": 159700,
+      "viewers": [
+        {
+          "samples": 2,
+          "poll_interval_ms": 110,
+          "body_bytes": 1729,
+          "age_ms_p50": 49,
+          "age_ms_p95": 49,
+          "roundtrip_ms_p95": 0.8827920537441969
+        }
+      ]
+    },
+    {
+      "seed": 601,
+      "pace": "fast",
+      "observers": 2,
+      "iterations": 120,
+      "active_s": 0.279,
+      "request_to_terminal_s": 0.49603429110720754,
+      "env_steps": 36000,
+      "persisted_env_steps_per_s": 129032.25806451612,
+      "optimizer_steps": 1440,
+      "hash": "9bb253545447b72933fa7c67e40b5e45aa1b1e645335c6b3c7b5f527a89c110c",
+      "max_sampled_server_rss_bytes": 3014656,
+      "max_sampled_worker_rss_bytes": 3440640,
+      "job_bytes": 159702,
+      "viewers": [
+        {
+          "samples": 3,
+          "poll_interval_ms": 110,
+          "body_bytes": 2469,
+          "age_ms_p50": 42,
+          "age_ms_p95": 42,
+          "roundtrip_ms_p95": 1.2043751776218414
+        },
+        {
+          "samples": 1,
+          "poll_interval_ms": 450,
+          "body_bytes": 825,
+          "age_ms_p50": 61,
+          "age_ms_p95": 61,
+          "roundtrip_ms_p95": 0.8457088842988014
+        }
+      ]
+    },
+    {
+      "seed": 601,
+      "pace": "watch",
+      "observers": 0,
+      "iterations": 8,
+      "active_s": 10.592,
+      "request_to_terminal_s": 10.839955999981612,
+      "env_steps": 2400,
+      "persisted_env_steps_per_s": 226.58610271903322,
+      "optimizer_steps": 96,
+      "hash": "0c92da9daee0e9f4fa10a7a8de49d1c4034828915684e06cfcb174a7b0f85a5b",
+      "max_sampled_server_rss_bytes": 3031040,
+      "max_sampled_worker_rss_bytes": 3440640,
+      "job_bytes": 139847,
+      "viewers": []
+    },
+    {
+      "seed": 601,
+      "pace": "watch",
+      "observers": 1,
+      "iterations": 8,
+      "active_s": 10.437,
+      "request_to_terminal_s": 10.609573666006327,
+      "env_steps": 2400,
+      "persisted_env_steps_per_s": 229.95113538373096,
+      "optimizer_steps": 96,
+      "hash": "0c92da9daee0e9f4fa10a7a8de49d1c4034828915684e06cfcb174a7b0f85a5b",
+      "max_sampled_server_rss_bytes": 3047424,
+      "max_sampled_worker_rss_bytes": 3440640,
+      "job_bytes": 139849,
+      "viewers": [
+        {
+          "samples": 87,
+          "poll_interval_ms": 110,
+          "body_bytes": 78028,
+          "age_ms_p50": 69,
+          "age_ms_p95": 116,
+          "roundtrip_ms_p95": 3.973625134676695
+        }
+      ]
+    },
+    {
+      "seed": 601,
+      "pace": "watch",
+      "observers": 2,
+      "iterations": 8,
+      "active_s": 10.52,
+      "request_to_terminal_s": 10.754588833078742,
+      "env_steps": 2400,
+      "persisted_env_steps_per_s": 228.13688212927758,
+      "optimizer_steps": 96,
+      "hash": "0c92da9daee0e9f4fa10a7a8de49d1c4034828915684e06cfcb174a7b0f85a5b",
+      "max_sampled_server_rss_bytes": 2621440,
+      "max_sampled_worker_rss_bytes": 2850816,
+      "job_bytes": 139847,
+      "viewers": [
+        {
+          "samples": 87,
+          "poll_interval_ms": 110,
+          "body_bytes": 78016,
+          "age_ms_p50": 65,
+          "age_ms_p95": 120,
+          "roundtrip_ms_p95": 6.758333183825016
+        },
+        {
+          "samples": 23,
+          "poll_interval_ms": 450,
+          "body_bytes": 20617,
+          "age_ms_p50": 75,
+          "age_ms_p95": 128,
+          "roundtrip_ms_p95": 4.5559999998658895
+        }
+      ]
+    },
+    {
+      "seed": 602,
+      "pace": "fast",
+      "observers": 1,
+      "iterations": 120,
+      "active_s": 0.305,
+      "request_to_terminal_s": 0.4971575408708304,
+      "env_steps": 36000,
+      "persisted_env_steps_per_s": 118032.7868852459,
+      "optimizer_steps": 1440,
+      "hash": "ab2679a749073563c6b8be5703f6954df3f71b1fec5db789e89b32b002936037",
+      "max_sampled_server_rss_bytes": 2621440,
+      "max_sampled_worker_rss_bytes": 2998272,
+      "job_bytes": 164748,
+      "viewers": [
+        {
+          "samples": 3,
+          "poll_interval_ms": 110,
+          "body_bytes": 2472,
+          "age_ms_p50": 59,
+          "age_ms_p95": 59,
+          "roundtrip_ms_p95": 1.035833964124322
+        }
+      ]
+    },
+    {
+      "seed": 602,
+      "pace": "fast",
+      "observers": 2,
+      "iterations": 120,
+      "active_s": 0.283,
+      "request_to_terminal_s": 0.4938328340649605,
+      "env_steps": 36000,
+      "persisted_env_steps_per_s": 127208.48056537104,
+      "optimizer_steps": 1440,
+      "hash": "ab2679a749073563c6b8be5703f6954df3f71b1fec5db789e89b32b002936037",
+      "max_sampled_server_rss_bytes": 2621440,
+      "max_sampled_worker_rss_bytes": 3014656,
+      "job_bytes": 164748,
+      "viewers": [
+        {
+          "samples": 3,
+          "poll_interval_ms": 110,
+          "body_bytes": 2474,
+          "age_ms_p50": 59,
+          "age_ms_p95": 59,
+          "roundtrip_ms_p95": 0.9431669022887945
+        },
+        {
+          "samples": 1,
+          "poll_interval_ms": 450,
+          "body_bytes": 827,
+          "age_ms_p50": 69,
+          "age_ms_p95": 69,
+          "roundtrip_ms_p95": 1.2800830882042646
+        }
+      ]
+    },
+    {
+      "seed": 602,
+      "pace": "fast",
+      "observers": 0,
+      "iterations": 120,
+      "active_s": 0.285,
+      "request_to_terminal_s": 0.5057567090261728,
+      "env_steps": 36000,
+      "persisted_env_steps_per_s": 126315.78947368423,
+      "optimizer_steps": 1440,
+      "hash": "ab2679a749073563c6b8be5703f6954df3f71b1fec5db789e89b32b002936037",
+      "max_sampled_server_rss_bytes": 2637824,
+      "max_sampled_worker_rss_bytes": 3031040,
+      "job_bytes": 164749,
+      "viewers": []
+    },
+    {
+      "seed": 602,
+      "pace": "watch",
+      "observers": 1,
+      "iterations": 8,
+      "active_s": 10.562,
+      "request_to_terminal_s": 10.764435458928347,
+      "env_steps": 2400,
+      "persisted_env_steps_per_s": 227.22969134633593,
+      "optimizer_steps": 96,
+      "hash": "1ea419d9d8857999d68eb31048b03bf0105035cc8a89ca5d045a4e4517810ce1",
+      "max_sampled_server_rss_bytes": 2637824,
+      "max_sampled_worker_rss_bytes": 3031040,
+      "job_bytes": 133162,
+      "viewers": [
+        {
+          "samples": 87,
+          "poll_interval_ms": 110,
+          "body_bytes": 74515,
+          "age_ms_p50": 62,
+          "age_ms_p95": 120,
+          "roundtrip_ms_p95": 6.653666961938143
+        }
+      ]
+    },
+    {
+      "seed": 602,
+      "pace": "watch",
+      "observers": 2,
+      "iterations": 8,
+      "active_s": 10.452,
+      "request_to_terminal_s": 10.67394733405672,
+      "env_steps": 2400,
+      "persisted_env_steps_per_s": 229.6211251435132,
+      "optimizer_steps": 96,
+      "hash": "1ea419d9d8857999d68eb31048b03bf0105035cc8a89ca5d045a4e4517810ce1",
+      "max_sampled_server_rss_bytes": 2637824,
+      "max_sampled_worker_rss_bytes": 2998272,
+      "job_bytes": 133162,
+      "viewers": [
+        {
+          "samples": 87,
+          "poll_interval_ms": 110,
+          "body_bytes": 74345,
+          "age_ms_p50": 70,
+          "age_ms_p95": 124,
+          "roundtrip_ms_p95": 7.927417056635022
+        },
+        {
+          "samples": 23,
+          "poll_interval_ms": 450,
+          "body_bytes": 19748,
+          "age_ms_p50": 55,
+          "age_ms_p95": 118,
+          "roundtrip_ms_p95": 4.038667073473334
+        }
+      ]
+    },
+    {
+      "seed": 602,
+      "pace": "watch",
+      "observers": 0,
+      "iterations": 8,
+      "active_s": 10.527,
+      "request_to_terminal_s": 10.73948329105042,
+      "env_steps": 2400,
+      "persisted_env_steps_per_s": 227.9851809632374,
+      "optimizer_steps": 96,
+      "hash": "1ea419d9d8857999d68eb31048b03bf0105035cc8a89ca5d045a4e4517810ce1",
+      "max_sampled_server_rss_bytes": 2605056,
+      "max_sampled_worker_rss_bytes": 2834432,
+      "job_bytes": 133181,
+      "viewers": []
+    },
+    {
+      "seed": 603,
+      "pace": "fast",
+      "observers": 2,
+      "iterations": 120,
+      "active_s": 0.294,
+      "request_to_terminal_s": 0.5193481671158224,
+      "env_steps": 36000,
+      "persisted_env_steps_per_s": 122448.97959183675,
+      "optimizer_steps": 1440,
+      "hash": "f185fb0b405451afc2184335deb80c557008282ac0abc87319bc3d526f2f798e",
+      "max_sampled_server_rss_bytes": 2621440,
+      "max_sampled_worker_rss_bytes": 2998272,
+      "job_bytes": 161878,
+      "viewers": [
+        {
+          "samples": 3,
+          "poll_interval_ms": 110,
+          "body_bytes": 2471,
+          "age_ms_p50": 60,
+          "age_ms_p95": 60,
+          "roundtrip_ms_p95": 1.0100000072270632
+        },
+        {
+          "samples": 1,
+          "poll_interval_ms": 450,
+          "body_bytes": 829,
+          "age_ms_p50": 79,
+          "age_ms_p95": 79,
+          "roundtrip_ms_p95": 1.0060828644782305
+        }
+      ]
+    },
+    {
+      "seed": 603,
+      "pace": "fast",
+      "observers": 0,
+      "iterations": 120,
+      "active_s": 0.286,
+      "request_to_terminal_s": 0.4993724999949336,
+      "env_steps": 36000,
+      "persisted_env_steps_per_s": 125874.12587412588,
+      "optimizer_steps": 1440,
+      "hash": "f185fb0b405451afc2184335deb80c557008282ac0abc87319bc3d526f2f798e",
+      "max_sampled_server_rss_bytes": 2621440,
+      "max_sampled_worker_rss_bytes": 2998272,
+      "job_bytes": 161880,
+      "viewers": []
+    },
+    {
+      "seed": 603,
+      "pace": "fast",
+      "observers": 1,
+      "iterations": 120,
+      "active_s": 0.28,
+      "request_to_terminal_s": 0.46819075010716915,
+      "env_steps": 36000,
+      "persisted_env_steps_per_s": 128571.42857142857,
+      "optimizer_steps": 1440,
+      "hash": "f185fb0b405451afc2184335deb80c557008282ac0abc87319bc3d526f2f798e",
+      "max_sampled_server_rss_bytes": 2621440,
+      "max_sampled_worker_rss_bytes": 3047424,
+      "job_bytes": 161917,
+      "viewers": [
+        {
+          "samples": 2,
+          "poll_interval_ms": 110,
+          "body_bytes": 1643,
+          "age_ms_p50": 59,
+          "age_ms_p95": 59,
+          "roundtrip_ms_p95": 0.8504160214215517
+        }
+      ]
+    },
+    {
+      "seed": 603,
+      "pace": "watch",
+      "observers": 2,
+      "iterations": 8,
+      "active_s": 10.555,
+      "request_to_terminal_s": 10.772247000131756,
+      "env_steps": 2400,
+      "persisted_env_steps_per_s": 227.38038844149693,
+      "optimizer_steps": 96,
+      "hash": "224aa6cf070f142f5fed7e0921ded56cd0d3f25b4c353ff41855b1dba4da7301",
+      "max_sampled_server_rss_bytes": 2637824,
+      "max_sampled_worker_rss_bytes": 3063808,
+      "job_bytes": 137083,
+      "viewers": [
+        {
+          "samples": 87,
+          "poll_interval_ms": 110,
+          "body_bytes": 76418,
+          "age_ms_p50": 64,
+          "age_ms_p95": 118,
+          "roundtrip_ms_p95": 6.615582853555679
+        },
+        {
+          "samples": 23,
+          "poll_interval_ms": 450,
+          "body_bytes": 20194,
+          "age_ms_p50": 66,
+          "age_ms_p95": 106,
+          "roundtrip_ms_p95": 4.293542122468352
+        }
+      ]
+    },
+    {
+      "seed": 603,
+      "pace": "watch",
+      "observers": 0,
+      "iterations": 8,
+      "active_s": 10.601,
+      "request_to_terminal_s": 10.806773042073473,
+      "env_steps": 2400,
+      "persisted_env_steps_per_s": 226.39373643995847,
+      "optimizer_steps": 96,
+      "hash": "224aa6cf070f142f5fed7e0921ded56cd0d3f25b4c353ff41855b1dba4da7301",
+      "max_sampled_server_rss_bytes": 2670592,
+      "max_sampled_worker_rss_bytes": 2965504,
+      "job_bytes": 137094,
+      "viewers": []
+    },
+    {
+      "seed": 603,
+      "pace": "watch",
+      "observers": 1,
+      "iterations": 8,
+      "active_s": 10.413,
+      "request_to_terminal_s": 10.642653959104791,
+      "env_steps": 2400,
+      "persisted_env_steps_per_s": 230.48112935753386,
+      "optimizer_steps": 96,
+      "hash": "224aa6cf070f142f5fed7e0921ded56cd0d3f25b4c353ff41855b1dba4da7301",
+      "max_sampled_server_rss_bytes": 2670592,
+      "max_sampled_worker_rss_bytes": 2965504,
+      "job_bytes": 137109,
+      "viewers": [
+        {
+          "samples": 86,
+          "poll_interval_ms": 110,
+          "body_bytes": 75744,
+          "age_ms_p50": 61,
+          "age_ms_p95": 112,
+          "roundtrip_ms_p95": 6.928041111677885
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "pace": "fast",
+      "observers": 0,
+      "n": 3,
+      "median_env_steps_per_s": 125874.12587412588
+    },
+    {
+      "pace": "fast",
+      "observers": 1,
+      "n": 3,
+      "median_env_steps_per_s": 128113.8790035587
+    },
+    {
+      "pace": "fast",
+      "observers": 2,
+      "n": 3,
+      "median_env_steps_per_s": 127208.48056537104
+    },
+    {
+      "pace": "watch",
+      "observers": 0,
+      "n": 3,
+      "median_env_steps_per_s": 226.58610271903322
+    },
+    {
+      "pace": "watch",
+      "observers": 1,
+      "n": 3,
+      "median_env_steps_per_s": 229.95113538373096
+    },
+    {
+      "pace": "watch",
+      "observers": 2,
+      "n": 3,
+      "median_env_steps_per_s": 228.13688212927758
+    }
+  ]
+}

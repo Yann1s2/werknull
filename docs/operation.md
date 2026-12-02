@@ -39,7 +39,7 @@ Der Browser verwendet anschliessend denselben privaten Link wie auf dem lokalen 
 | Gespeicherte Laufdaten | Ein letzter Rollout mit 151 Frames, ein Modell, ein Resume-Checkpoint und höchstens 120 Messpunkte je Job |
 | Telemetrie | Einzelner ersetzbarer Snapshot, Beobachter fragt mit rund 9 Hz ab |
 
-`POST /api/jobs` benötigt eine Vorgangs-ID und eine typisierte Konfiguration. Dieselbe Konfiguration mit derselben ID liefert den vorhandenen Job. Eine abweichende Konfiguration unter derselben ID führt zu HTTP 409. Bei voller Ablage bleiben bestehende Jobs abrufbar. Zum Archivieren abgeschlossener Jobs den Dienst anhalten und das jeweilige Jobverzeichnis aus dem Volume sichern.
+`POST /api/jobs` benötigt eine Vorgangs-ID und eine typisierte Konfiguration. Dieselbe Konfiguration mit derselben ID liefert den vorhandenen Job. Eine abweichende Konfiguration unter derselben ID führt zu HTTP 409. Bei voller Ablage bleiben bestehende Jobs abrufbar. Die Archivierung abgeschlossener Jobs ist unten beschrieben.
 
 Die Zustände heissen wartend, läuft, stoppt, gestoppt, fertig und fehlgeschlagen. Das Stoppsignal bleibt auf der Platte. Der Worker beendet die laufende Runde, schreibt den checkpointbaren Zustand und den terminalen Status. Unterbrochene Dateischreibvorgänge verwenden temporäre Dateien und atomare Umbenennung auf demselben Volume. Ein abgebrochener Prozess darf die letzte unvollständige Runde erneut ausführen. Der Neustart wiederholt den RNG- und Optimizerpfad ab dem letzten gesicherten Rundenende. Ein absichtlich abgezweigtes Training mit Kopie lädt die Modellgewichte und startet frische Adam-Momente sowie den angegebenen Seed.
 
@@ -70,4 +70,10 @@ Für die reproduzierbare Netzwerkabnahme erstellt der folgende Befehl ein eigene
 python3 scripts/container-acceptance.py
 ```
 
+Für den Drei-Engine-Test installiere die Browser mit `npx playwright install chromium firefox webkit` und starte `node scripts/engine-acceptance.cjs`. Er prüft unter anderem Modellparität, Aktivierungen, mechanische Komponenten und Videometadaten.
+
 Die optionalen Browsertreiber werden mit `npm ci` und `npx playwright install chromium` eingerichtet. `npm run test:browser` prüft die drei Bildschirmbreiten auf einem laufenden Labor. `npm run test:live` startet zwei begrenzte Jobs, prüft zwei Zuschauer und einen echten Netzwerkunterbruch. Für wiederholte Abnahmen empfiehlt sich ein eigener Jobordner. `WERKNULL_URL` bestimmt die Laboradresse. `node scripts/viewer-endurance.cjs MINUTEN` prüft die Browseransicht wiederholt im selben Tab und protokolliert Canvaszahl, DOM, Listener und Heap.
+
+## Abgeschlossene Versuche archivieren
+
+Im nativen Betrieb lässt sich ein fertig geschriebener Job während des Betriebs aus der Liste nehmen. Verschiebe sein gesamtes Verzeichnis in einem Schritt in einen Archivordner auf demselben Dateisystem. Verwende dafür einen Job mit dem Endzustand `fertig`, `gestoppt` oder `fehlgeschlagen`. Gewichte, Historie und Replay bleiben im verschobenen Verzeichnis erhalten. Für eine Wiederherstellung den ganzen Ordner bei freier Kapazität unter seiner ursprünglichen ID zurückverschieben. Beim Kopieren eines gesamten Container-Volumes beide Dienste mit `docker compose stop` anhalten und nach dem Sichern mit `docker compose start` fortsetzen.

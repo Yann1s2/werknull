@@ -1,6 +1,6 @@
 # Arbeitsnachweis
 
-**Start des Baufensters** war der 2. Dezember 2026 um 02:00 Uhr MEZ. Getestet wurde auf einem MacBook Air mit Apple M2, 8 CPU-Kernen und 16 GB gemeinsamem Speicher. Der native Release-Build nutzt Rust 1.97.1 und f64. Die Wochenkontingentanzeige war für diesen Lauf nicht verfügbar.
+**Start des Baufensters** war der 2. Dezember 2026 um 02:00 Uhr MEZ. Getestet wurde auf einem MacBook Air mit Apple M2, 8 CPU-Kernen und 16 GB gemeinsamem Speicher. Der native Release-Build nutzt Rust 1.97.1 und f64. Die kontoweite Wochenanzeige wird im privaten Übergabenachweis festgehalten.
 
 ## Ergebnisse der Übergabeprüfungen
 
@@ -43,3 +43,9 @@ Der Linux-Worker lief im Docker-Test ohne Zugriff auf das Jobvolume, mit 1 CPU u
 Das saubere native Wissenschaftsprojekt mit lokal vorhandenem Crate-Cache benötigte 17,28 s für Build, Tests und erneute Studien. Sein Buildverzeichnis belegte danach 91 200 KiB. Die Hauptstudie selbst lief 2,39 s und erreichte 3 817 472 Byte maximale Resident Set Size. Im Release-Benchmark massen wir 394 221 Trainings-Regelschritte/s inklusive PPO-/Adam-Optimierung sowie 5 002 814 reine Regelschritte/s. Eine einzelne Inferenz dauerte im Median 0,364 µs, p95 0,393 µs. [Rohmessungen](../web/data/benchmark.json) · [Speicher und Buildbedingungen](../web/data/resources.json)
 
 Die zusätzliche Aktivierungsansicht berechnet im Rust-Kern die beiden 24er-Schichten jedes eingefrorenen Validierungsrollouts. Ein Regressionstest vergleicht deren Aktionsausgänge an allen 150 Intervallen mit den tatsächlich im Folgeframe protokollierten Sollmomenten.
+
+Im Dienstbenchmark liefen drei gepaarte Modellseeds mit null, einem oder zwei HTTP-Zuschauern. Einzelne Checkpoints und Rollouts wurden nach jeder Runde gespeichert. Bei null Zuschauern erreichte der native schnelle Worker im Median 125 874 PPO-Regelschritte/s. Der Headless-Benchmark ohne Dienstpersistenz erreichte 394 221. Für jede festgelegte Trainingskonfiguration waren die Gewichte bei allen Zuschauerzahlen gleich. Die langsamere zweite Verbindung fragte nur den aktuellen Snapshot ab. Stichprobenlatenzen, HTTP-Nutzdaten, tatsächliche Schrittkosten und beobachteter Prozessspeicher stehen in der [Dienstmessung](../web/data/service-benchmark.json).
+
+Ein separater Stillstandsversuch stellte beide Maschinen auf dieselben 64 neuen Zielpunkte. Alle 192 eingefrorenen B-Fälle verliessen innerhalb von 0,30 s den 20-mm-Radius. Auf A und mit dem angepassten B-Netz blieb die Spitze in allen Fällen darin. Die erste B-Motorantwort unterschritt das statisch erforderliche Moment im Mittel um 0,39 Nm an der Schulter und 0,23 Nm am Ellbogen. [Einzelmessungen](../web/data/equilibrium/episodes.csv)
+
+Chromium, WebKit und Firefox öffneten das lokale MP4, prüften alle 302 Referenzframes und zeigten die 48 rekonstruierten Netzaktivierungen. In jeder Engine wurden die Getriebeansicht, beide Hardwarearme und der Auftrag «Halte über dem gelben Feld» bedient. Der private HTTP-Server unterstützt die von WebKit verwendeten partiellen Byteanforderungen.

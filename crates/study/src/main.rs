@@ -2,6 +2,7 @@ mod bench;
 mod budget;
 mod chronicle;
 mod diagnostics;
+mod equilibrium;
 mod history;
 mod interactions;
 use serde_json::{json, Value};
@@ -327,7 +328,7 @@ fn report(data: &Path, winner: &str) -> Result<()> {
         "all":"scripts/reproduce-study.sh","same_cpu_comparison":"cmp native numeric outputs; timing series excluded",
         "training_seeds":"seeds/{model_seed}/{method}-worlds.csv"
     });
-    manifest["additional_studies"] = json!({"B_budget":"b-budget/summary.json","encoder_context":"history/summary.json","component_pairs":"interactions/summary.json","impulse":"impulse-response.json"});
+    manifest["additional_studies"] = json!({"B_budget":"b-budget/summary.json","encoder_context":"history/summary.json","component_pairs":"interactions/summary.json","stationary_target":"equilibrium/summary.json","impulse":"impulse-response.json"});
     save(data.join("manifest.json"), &manifest)?;
     println!("Selected {winner}, hash {}", selected.hash());
     Ok(())
@@ -374,6 +375,7 @@ fn main() -> Result<()> {
     let dir = |default: &'static str| Path::new(args.get(2).map(String::as_str).unwrap_or(default));
     match mode {
         "study" => research(dir("web/data")),
+        "equilibrium" => equilibrium::run(dir("web/data")),
         "diagnose" => diagnostics::run(dir("web/data")),
         "chronicle" => chronicle::run(dir("web/data")),
         "interactions" => interactions::run(dir("web/data")),

@@ -61,9 +61,9 @@ export function spec(name, val) {
 }
 export function title(kicker, name, desc, actions = "") {
   return (
-    '<div class="intro"><div><div class="eyebrow"><i class="square"></i> Robotiklabor <span class="slash">/</span> ' +
+    '<div class="intro"><div><div class="eyebrow"><i class="square"></i> <span>Robotiklabor</span> <span class="slash">/</span><span>' +
     kicker +
-    "</div><h1>" +
+    "</span></div><h1>" +
     name +
     "</h1><p>" +
     desc +
@@ -86,7 +86,15 @@ export function download(name, data, mime = "application/json") {
   setTimeout(() => URL.revokeObjectURL(url), 3000);
 }
 export async function json(url, init) {
-  const r = await fetch(url, init);
+  const privateRequest = typeof url === "string" && url.startsWith("/api/");
+  const options =
+    privateRequest && !init?.signal
+      ? {
+          ...init,
+          signal: AbortSignal.timeout(init?.method === "POST" ? 8000 : 2800),
+        }
+      : init;
+  const r = await fetch(url, options);
   if (!r.ok)
     throw Error(
       (await r.json().catch(() => ({}))).error ||

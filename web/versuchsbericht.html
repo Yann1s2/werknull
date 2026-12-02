@@ -27,6 +27,15 @@
 <p>Die 32 Weltseeds 81000–81031 ergeben unterschiedliche Starts und Ziele. Jeder Seed kommt bei beiden Aufträgen und allen Netzen wieder vor. Die Rohdaten enthalten jede Episode, auch Misserfolge. Zeit bis zum stabilen Ziel ist bei einem Misserfolg leer. Die Arbeit summiert den absoluten mechanischen Energieumsatz beider Gelenke in Joule. <a href="data/results.csv" download>Rohdaten (CSV)</a> · <a href="data/summary.json">Ergebnistabelle</a></p>
 <h3>Der erste Lauf</h3>
 <p>Bei Seed 81000 und Modellseed 17 erreicht A die Haltedauer nach 0,64&nbsp;s und endet 8,07&nbsp;mm vom Ziel entfernt. B endet 22,42&nbsp;mm links und 72,29&nbsp;mm unter dem Ziel. In beiden Episoden bleibt das gelieferte Drehmoment innerhalb der Motorgrenzen. Die geänderte Geometrie und Lastverteilung lösen hier einen Regelfehler aus. Der gemeinsame Morphologiewechsel erlaubt keine Zuordnung zu einem einzelnen Bauteil. <a href="data/a.json">Replay A</a> · <a href="data/b.json">Replay B</a></p>
+<h3 id="haltemoment">Kann B eine bereits erreichte Position halten?</h3>
+<p>Für diese Diagnose setzen wir jede Werkzeugspitze genau auf einen von 64 neuen Zielpunkten. Beide Gelenke stehen still. Das analytische Modell liefert das Drehmoment, das die Schwerkraft an dieser Stelle ausgleicht. Das Netz steuert weiterhin allein anhand seiner gewöhnlichen Messwerte. So lässt sich die erste Motorantwort prüfen, bevor ein Bewegungsfehler entsteht.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Start im Ziel · 0,30 s</th><th>Ø Abweichung am Ende</th><th>20-mm-Radius verlassen</th></tr></thead><tbody>
+<tr><th>A · eingefroren</th><td>5,44 mm</td><td>0/192</td></tr>
+<tr><th>B · dieselben Gewichte</th><td>55,50 mm</td><td>192/192</td></tr>
+<tr><th>B · angepasst</th><td>5,47 mm</td><td>0/192</td></tr>
+<tr><th>B · analytischer Regler</th><td>&lt;0,001 mm</td><td>0/64</td></tr>
+</tbody></table></div>
+<p>Auf B liefert das eingefrorene Netz anfangs im Mittel 0,39&nbsp;Nm zu wenig an der Schulter und 0,23&nbsp;Nm zu wenig am Ellbogen. Der Fehler tritt bereits beim ruhenden Arm auf. Die 192 Modellfälle umfassen drei Modellseeds auf denselben 64 Zielpunkten. Der deterministische Referenzregler wird einmal pro Ziel ausgewertet. <a href="data/equilibrium/summary.json">Nach Modellseed und Achse</a> · <a href="data/equilibrium/episodes.csv" download>Alle Drehmomente und Driftwerte</a></p>
 <h3>Verhalten beim Störimpuls</h3>
 <p>Modellseed 17 steht auf Arm A bei allen 32 Impulsaufgaben bereits vor dem Stoss stabil im Ziel. Nach dem Stoss erreicht er die Haltebedingung bei allen erneut. Zwischen 1,20 und 1,60&nbsp;s beträgt der Median der maximalen Auslenkung 171,20&nbsp;mm. Die Untersuchung misst somit auch eine deutliche vorübergehende Abweichung. Auf B steht der eingefrorene Seed bei 0/32 Fällen vor dem Stoss stabil. <a href="data/impulse-response.json">Impulsdiagnose</a> · <a href="data/impulse-response.csv" download>Wiederherstellung je Episode</a></p>
 <h3>Der ungünstigste Fall des Demo-Netzes</h3>

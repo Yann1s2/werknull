@@ -203,6 +203,12 @@ export async function show(ctx) {
         "Encoder · Auflösung / Alter",
         hw.encoder_bits + " Bit / " + hw.delay_ms + " ms",
       ) +
+      spec(
+        "Änderung gegenüber Serie",
+        fmt(hw[part.key] - defaultHardware[part.key], part.step >= 1 ? 0 : 2) +
+          " " +
+          part.unit,
+      ) +
       spec("Seed · Modellhash", a.seed + " · " + a.model_hash.slice(0, 10)) +
       spec(
         "Endfehler · Referenz / Variante",
@@ -216,7 +222,44 @@ export async function show(ctx) {
         fmt(b.metrics.end_error_mm - a.metrics.end_error_mm, 2) + " mm",
       ) +
       spec("Ziel am Ende", relative(a.metrics) + " / " + relative(b.metrics)) +
-      spec("Beispielland", esc(state.origin));
+      spec("Beispielland", esc(state.origin)) +
+      "<details><summary>Konstant gehalten</summary>" +
+      spec(
+        "Maschine / Auftrag",
+        "Arm " +
+          a.arm +
+          " · " +
+          (a.task === "Reach" ? "Erreichen" : "Halten mit Impuls"),
+      ) +
+      spec(
+        "Gemeinsames Ziel (x / y)",
+        a.target_m.map((x) => fmt(x * 1000, 1)).join(" / ") + " mm",
+      ) +
+      spec(
+        "Gleicher Start (Schulter / Ellbogen)",
+        a.frames[0].q_rad.map((x) => fmt((x * 180) / Math.PI, 1)).join(" / ") +
+          " °",
+      ) +
+      Object.values(parts)
+        .filter((other) => other.key !== part.key)
+        .map((other) =>
+          spec(
+            other.label,
+            fmt(defaultHardware[other.key], other.step >= 1 ? 0 : 2) +
+              " " +
+              other.unit,
+          ),
+        )
+        .join("") +
+      spec(
+        "Regeltakt / Horizont",
+        fmt(a.dt_s * 1000, 0) + " ms / " + fmt(a.frames.at(-1).t_s, 2) + " s",
+      ) +
+      spec(
+        "Optimizer vor / nach",
+        a.optimizer_steps + " / " + b.optimizer_steps,
+      ) +
+      "</details>";
   }
   function showSaved() {
     const data = saved();

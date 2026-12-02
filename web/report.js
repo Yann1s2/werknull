@@ -32,6 +32,7 @@ const assets = [
   ["hardware-pairs.csv", "Gepaarter Encodertest"],
   ["hardware-sweep.csv", "Hardwaregrenzfälle"],
   ["benchmark.json", "CPU-Leistungsmessung"],
+  ["service-benchmark.json", "Durchsatz mit Persistenz und Zuschauern"],
   ["wasm-parity.json", "Parität Rust und Wasm"],
   ["learning.json", "Vollständige Lernchronik"],
   ["selection.json", "Auswahl auf Validierungsfällen"],

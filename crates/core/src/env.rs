@@ -187,6 +187,16 @@ impl World {
             body: arm.body(),
         }
     }
+    /// Set a new, stationary robot exactly on its seeded target. The second output is
+    /// the simulator's required static joint torque, available only to the evaluator.
+    pub fn stationary_target(arm: Arm, hw: Hardware, seed: u64, task: Task) -> (Self, [f64; 2]) {
+        let mut world = Self::new(arm, hw, seed, task);
+        world.q = ik(world.target, world.body.length);
+        world.hist.fill(world.q);
+        let (_, holding_torque) = world.dynamics();
+        (world, holding_torque)
+    }
+
     pub fn observe(&self) -> [f64; OBS] {
         let q = self.sense(0);
         let old = self.sense(20);

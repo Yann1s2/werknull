@@ -55,6 +55,9 @@ fn file(path: &Path) -> Result<Reply> {
         "json" => "application/json",
         "csv" => "text/csv; charset=utf-8",
         "png" => "image/png",
+        "jpg" | "jpeg" => "image/jpeg",
+        "mp4" => "video/mp4",
+        "ttf" => "font/ttf",
         "svg" => "image/svg+xml",
         "webp" => "image/webp",
         "woff2" => "font/woff2",
@@ -124,11 +127,11 @@ fn route(req: &mut Request, root: &Path, web: &Path) -> Result<Reply> {
     }
     if parts == ["api", "jobs"] {
         if req.method() == &Method::Get {
-            let states = jobs::dirs(root)?
-                .iter()
+            let states = jobs::summaries(root)?
+                .into_iter()
                 .rev()
-                .map(|p| jobs::summary(p))
-                .collect::<Result<Vec<_>>>()?;
+                .map(|(_, state)| state)
+                .collect::<Vec<_>>();
             return Ok(json_reply(200, json!(states)));
         }
         if req.method() == &Method::Post {
@@ -178,6 +181,25 @@ fn route(req: &mut Request, root: &Path, web: &Path) -> Result<Reply> {
     }
     Ok(err(404, "Unbekannter Laborpfad."))
 }
+// AVFoundation requests a two-byte probe before loading or seeking an MP4.
+fn byte_range(value: &str, length: usize) -> Option<(usize, usize)> {
+    let (first, last) = value.strip_prefix("bytes=")?.split_once('-')?;
+    if length == 0 {
+        return None;
+    }
+    if first.is_empty() {
+        let count = last.parse::<usize>().ok()?;
+        return (count > 0).then_some((length.saturating_sub(count), length - 1));
+    }
+    let start = first.parse::<usize>().ok()?;
+    let end = if last.is_empty() {
+        length - 1
+    } else {
+        last.parse::<usize>().ok()?.min(length - 1)
+    };
+    (start <= end).then_some((start, end))
+}
+
 pub fn serve(store: &Path) -> Result<()> {
     let _lease = jobs::server_lease(store)?;
     crate::rpc::start_if_configured(store)?;
@@ -193,13 +215,55 @@ pub fn serve(store: &Path) -> Result<()> {
     let web = PathBuf::from(env::var_os("WERKNULL_WEB").unwrap_or_else(|| "web".into()));
     eprintln!("WERKNULL · http://127.0.0.1:{port}");
     for mut req in server.incoming_requests() {
-        let reply = route(&mut req, store, &web).unwrap_or_else(|e| err(500, &e.to_string()));
-        let response = Response::from_data(reply.bytes)
+        let mut reply = route(&mut req, store, &web).unwrap_or_else(|e| err(500, &e.to_string()));
+        let mut media_headers = Vec::new();
+        if reply.code == 200 && reply.mime.starts_with("video/") {
+            media_headers.push(Header::from_bytes("Accept-Ranges", "bytes").unwrap());
+            let range = header(&req, "Range");
+            if !range.is_empty() && req.method() == &Method::Get {
+                let length = reply.bytes.len();
+                let description = if let Some((start, end)) = byte_range(&range, length) {
+                    reply.code = 206;
+                    reply.bytes = reply.bytes[start..=end].to_vec();
+                    format!("bytes {start}-{end}/{length}")
+                } else {
+                    reply.code = 416;
+                    reply.bytes.clear();
+                    format!("bytes */{length}")
+                };
+                media_headers.push(Header::from_bytes("Content-Range", description).unwrap());
+            }
+        }
+        let mut response = Response::from_data(reply.bytes)
             .with_status_code(reply.code)
             .with_header(Header::from_bytes("Content-Type", reply.mime).unwrap())
             .with_header(Header::from_bytes("Cache-Control", "no-store").unwrap())
             .with_header(Header::from_bytes("X-Content-Type-Options", "nosniff").unwrap());
+        for h in media_headers {
+            response.add_header(h);
+        }
         let _ = req.respond(response);
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::byte_range;
+
+    #[test]
+    fn media_probe_seek_and_suffix() {
+        assert_eq!(byte_range("bytes=0-1", 9), Some((0, 1)));
+        assert_eq!(byte_range("bytes=7-", 9), Some((7, 8)));
+        assert_eq!(byte_range("bytes=-3", 9), Some((6, 8)));
+        assert_eq!(byte_range("bytes=3-999", 9), Some((3, 8)));
+        for (range, length) in [
+            ("bytes=9-", 9),
+            ("bytes=-0", 9),
+            ("bytes=2-1", 9),
+            ("bytes=0-1", 0),
+        ] {
+            assert_eq!(byte_range(range, length), None);
+        }
+    }
 }

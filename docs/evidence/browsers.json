@@ -1,0 +1,32 @@
+[
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "parity": true,
+    "neurons": 48,
+    "workbench": true,
+    "gearOpen": true,
+    "video_s": 9.44,
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "version": "26.5",
+    "parity": true,
+    "neurons": 48,
+    "workbench": true,
+    "gearOpen": true,
+    "video_s": 9.44,
+    "errors": []
+  },
+  {
+    "engine": "firefox",
+    "version": "153.0",
+    "parity": true,
+    "neurons": 48,
+    "workbench": true,
+    "gearOpen": true,
+    "video_s": 9.44,
+    "errors": []
+  }
+]

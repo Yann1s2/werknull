@@ -70,6 +70,7 @@ async function model(key = state.model) {
   const url = key.startsWith("job:")
     ? "/api/jobs/" + encodeURIComponent(key.slice(4)) + "/model"
     : "./data/" + key + ".json";
+  if (key.startsWith("job:")) return json(url);
   if (!modelFiles.has(url)) {
     const value = await json(url);
     modelFiles.set(url, value);
@@ -205,7 +206,7 @@ function connectSettings() {
     if (e.key === "Enter") $("command-run").click();
   };
 }
-function trialRecord() {
+function trialRecord(checkpoint) {
   const d = v.data[0],
     e = v.data[1];
   if (!d || !e || !$("trial-record")) return;
@@ -216,7 +217,7 @@ function trialRecord() {
     ) +
     spec(
       "Modell",
-      selModelName(state.model) + " · " + esc(state.manifest.model),
+      selModelName(checkpoint) + " · " + esc(state.manifest.model),
     ) +
     spec("Weltseed", String(d.seed)) +
     spec(
@@ -233,8 +234,8 @@ function trialRecord() {
 async function runCompare(start = true) {
   const n = rev,
     request = ++comparisonRequest,
-    { seed, task, target } = state;
-  const m = await model();
+    { seed, task, target, model: checkpoint } = state;
+  const m = await model(checkpoint);
   const pair = await Promise.all(
     ["A", "B"].map((a) => evaluate(m, a, defaultHardware, seed, task, target)),
   );
@@ -245,7 +246,7 @@ async function runCompare(start = true) {
     colors: [state.color, state.color],
   });
   charts.bind();
-  trialRecord();
+  trialRecord(checkpoint);
   if (start) v.play(true);
   notify("Beide Morphologien mit identischem Checkpoint berechnet.");
 }
@@ -341,7 +342,7 @@ function comparison() {
               "</td></tr>",
           )
           .join("") +
-        '</tbody></table></div><p>Werte stehen in der Reihenfolge Schulter / Ellbogen. Die kalibrierte Geometrie des Simulators liefert den relativen Werkzeugfehler für beide Arme. Das Netz erhält die Gliedlängen und Massen nicht als separate Eingaben.</p><a href="./data/contract.json" download>Datenvertrag herunterladen</a>',
+        '</tbody></table></div><p>Werte stehen in der Reihenfolge Schulter / Ellbogen. Die kalibrierte Geometrie des Simulators liefert den relativen Werkzeugfehler für beide Arme. Das Netz erhält die Gliedlängen und Massen nicht als separate Eingaben.</p><a href="./versuchsbericht.html#haltemoment">Warum B aus dem Ziel driftet</a> · <a href="./data/contract.json" download>Datenvertrag herunterladen</a>',
     );
   });
   $("film").onclick = () =>
@@ -357,7 +358,7 @@ function comparison() {
   renderFacts($("facts"));
   v.load(state.base);
   charts.bind();
-  trialRecord();
+  trialRecord("late");
   connectSettings();
   wire("start", () => runCompare(true));
   if (
