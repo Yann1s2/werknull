@@ -2,7 +2,7 @@
 .wn-research :is(p, dd) { line-height: 1.58; }
 .wn-research :is(h1,h2,h3,p) { margin-top: 0; }
 .wn-research-intro { max-width: 54rem; }
-.wn-research-intro h1 { margin-bottom: .65rem; }
+.wn-research-intro h2 { margin-bottom: .65rem; }
 .wn-research-intro p { max-width: 58ch; }
 .wn-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: .75rem; }
 .wn-fact { min-width: 0; border: 1px solid #cbc7bd; border-radius: .58rem; background: #faf9f5; color: #292b2a; }

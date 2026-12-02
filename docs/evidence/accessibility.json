@@ -1,0 +1,99 @@
+{
+  "engine": "Chromium 159",
+  "scanner": "axe-core 4.14.1",
+  "conditions": "390 and 1440 CSS pixels, reduced motion, normal system font, private CPU laboratory. Tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa. Incomplete rules require manual review.",
+  "pages": [
+    {
+      "route": "#pruefstand",
+      "width": 390,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "route": "#werkbank",
+      "width": 390,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "route": "#training",
+      "width": 390,
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "route": "#protokoll",
+      "width": 390,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "route": "#wissen",
+      "width": 390,
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "route": "versuchsbericht.html",
+      "width": 390,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "route": "#pruefstand",
+      "width": 1440,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "route": "#werkbank",
+      "width": 1440,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "route": "#training",
+      "width": 1440,
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "route": "#protokoll",
+      "width": 1440,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "route": "#wissen",
+      "width": 1440,
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "route": "versuchsbericht.html",
+      "width": 1440,
+      "incomplete": [],
+      "violations": []
+    }
+  ]
+}

@@ -180,7 +180,7 @@ function catalogueEntry(part) {
 
 export function renderResearch(root, {experiment, explode} = {}) {
   root.innerHTML = `<article class="wn-research">
-    <header class="wn-research-intro"><span class="eyebrow">Wissen</span><h1>Was steckt im Arm?</h1>
+    <header class="wn-research-intro"><h2>Bauteile und Herkunft</h2>
     <p>Vom Magneten im Motor bis zum Winkelsignal im Regler. Öffne ein Bauteil und prüfe seinen Einfluss auf dieselbe gelernte Bewegung.</p>
     ${explode ? '<button type="button" class="btn" data-wn-explode>Explosionsansicht öffnen</button>' : ''}</header>
     <section aria-label="Lieferketten und Quellen">${factsMarkup()}</section>
